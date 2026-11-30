@@ -192,7 +192,7 @@ function setup(){
     card(3,"Choose subject",sel),
     card(4,"Choose mode",chips("mode",Object.entries(MODES).map(([k,m])=>[k,m.label])),h("p",{class:"mut",style:"margin:10px 0 0"},MODES[cfg.mode].info)),
     card(5,"Choose question source",
-      chips("src",[["ai","AI-generated questions"],["bank","Teacher question bank"],["mix","Both sources"]]),
+            chips("src",[["bank","Teacher question bank"]]),
       h("p",{class:"mut",style:"margin:10px 0 0"},cfg.src==="ai"?"AI will create fresh questions for this exam. No teacher-uploaded questions are required. Internet access and the AI service setup are required.":cfg.src==="bank"?"Use questions uploaded and approved by your teacher.":"Combine teacher questions with newly generated AI questions for a wider practice set.")
     ),
     h("button",{class:"go",onclick:start},"Start exam"),
