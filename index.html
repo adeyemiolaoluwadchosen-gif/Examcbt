@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dchosen Exam Practice | Dchosen Edu Solutions</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14308c"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+<script>try{var t=localStorage.getItem("eh_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#f4f6fb;--ink:#111a33;--mut:#566078;--card:#fff;--line:#d3d9e8;--g:#14308c;--gt:#fff;--soft:#e4eaf8;--amb:#b86e00;--red:#b3261e;--okbg:#dff2e4;--badbg:#fbe3e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1020;--ink:#e8ecf8;--mut:#a0abc8;--card:#141b33;--line:#2a3558;--g:#f0b823;--gt:#1a1200;--soft:#1c2848;--amb:#f0a83a;--red:#ff8a80;--okbg:#17372482;--badbg:#4a1f1b82}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1020;--ink:#e8ecf8;--mut:#a0abc8;--card:#141b33;--line:#2a3558;--g:#f0b823;--gt:#1a1200;--soft:#1c2848;--amb:#f0a83a;--red:#ff8a80;--okbg:#17372482;--badbg:#4a1f1b82}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter","Segoe UI","Noto Sans","DejaVu Sans","Cambria Math","Segoe UI Symbol","Apple Symbols",system-ui,sans-serif}
+#app{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:28px;line-height:1.15;margin:8px 0 4px}
+h2{font-size:15px;margin:22px 0 8px;color:var(--mut);font-weight:700}
+p{margin:0 0 10px}.mut{color:var(--mut);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{padding:10px 14px;border:2px solid var(--line);background:var(--card);border-radius:10px;min-height:44px}
+.chip[aria-pressed="true"]{border-color:var(--g);background:var(--soft);font-weight:700}
+select{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.go{width:100%;margin-top:26px;padding:15px;border:0;border-radius:12px;background:var(--g);color:var(--gt);font-weight:700;font-size:18px}
+.sec{padding:11px 16px;border:2px solid var(--line);background:var(--card);border-radius:10px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;z-index:5;border-bottom:2px solid var(--line)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:22px}
+.timer.warn{color:var(--amb)}.timer.crit{color:var(--red)}
+.q{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.q .stem{font-size:19px;white-space:pre-wrap;margin:0 0 6px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;margin-top:10px;padding:12px;border:2px solid var(--line);background:var(--bg);border-radius:10px;min-height:48px}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px}
+.opt.sel{border-color:var(--g);background:var(--soft)}.opt.sel b{background:var(--g);color:var(--gt);border-color:var(--g)}
+.opt.ok{border-color:#2e9e5b;background:var(--okbg)}.opt.bad{border-color:var(--red);background:var(--badbg)}
+.nav{display:flex;gap:10px;margin-top:12px}.nav button{flex:1;padding:13px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.nav .pri{background:var(--g);color:var(--gt);border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:10px}
+.grid button{height:44px;border-radius:8px;border:2px solid var(--line);background:var(--card)}
+.grid .done{background:var(--soft);border-color:var(--g)}.grid .cur{outline:3px solid var(--ink)}.grid .flag{border-color:var(--amb)}
+.exp{margin-top:12px;padding:10px 12px;border-left:4px solid var(--g);background:var(--soft);border-radius:6px;font-size:16px}
+.score{font-size:64px;font-weight:700;line-height:1;margin:6px 0}
+.prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:16px 0}.prog i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+.err{padding:12px;border:2px solid var(--red);border-radius:10px;margin:14px 0}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
+.lnk{background:none;border:0;color:var(--g);text-decoration:underline;padding:8px 0;font-weight:700}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+:root{--gold:#e0a912;--sh:0 4px 18px rgba(20,48,140,.10)}
+h1,.card h2,.go,.pill,.timer{font-family:"Poppins","Inter",system-ui,sans-serif}
+h1{font-weight:700;letter-spacing:-.2px}
+.hero{background:linear-gradient(135deg,#0b1f66,#14308c 60%,#1f4cc4);color:#fff;border-radius:20px;padding:18px;box-shadow:var(--sh);margin-bottom:16px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(224,169,18,.5),transparent 70%);pointer-events:none}
+.hero .hl{display:flex;align-items:center;gap:12px}
+.hero img{background:#fff;border-radius:50%;padding:3px;flex:none}
+.hero h1{color:#fff;font-size:24px;line-height:1.15;margin:0}
+.hero .sub{color:#d6defa;margin:2px 0 0;font-size:15px}
+.hero .hi{margin:12px 0 8px;font-weight:700;color:#ffe08a}
+.hero.c{text-align:center;padding:26px 18px}.hero.c img.big{display:block;margin:0 auto 12px}
+.slogan{font-style:italic;color:#ffe08a;margin:10px 0 0}
+.pill{padding:9px 14px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-weight:700;min-height:40px}
+.pill:active{background:rgba(255,255,255,.32)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 16px;margin:12px 0;box-shadow:var(--sh)}
+.card h2{margin:0;font-size:17px;color:var(--ink)}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--g);color:var(--gt);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.go{background:linear-gradient(135deg,#f3b800,#e09b00);color:#1a1200;box-shadow:0 6px 16px rgba(224,155,0,.35)}
+.foot{text-align:center;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.cta{display:inline-block;padding:10px 16px;border:2px solid var(--g);border-radius:999px;color:var(--g);font-weight:700;text-decoration:none;min-height:44px;background:none;font:inherit;font-weight:700;cursor:pointer}
+.foot .slogan{color:var(--g)}.foot p{margin:6px 0;font-size:13px}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:8px auto;background:conic-gradient(var(--gold) var(--p),var(--line) 0)}
+.ring div{width:120px;height:120px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 30px "Poppins","Inter",system-ui,sans-serif}
+.pbar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--gold))}
+.q{box-shadow:var(--sh)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#app>*{animation:up .35s ease both}
+@media (prefers-reduced-motion:reduce){#app>*{animation:none}}
+sub,sup{font-size:.75em;line-height:0}
+#net{position:fixed;left:0;right:0;bottom:0;background:#e0a912;color:#1a1200;text-align:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));font-size:14px;z-index:30}
+:root{--opt:#f4f6fb;--line2:#b9c3dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--opt:#1b2547;--line2:#3d4d80}}
+:root[data-theme="dark"]{--opt:#1b2547;--line2:#3d4d80}
+.opt{background:var(--opt);border-color:var(--line2)}
+.pbar i{background:linear-gradient(90deg,#4f7bff,#e0a912)}
+.hero .hi{color:#fff;margin:12px 0 8px}
+.badge{display:inline-block;margin:0 0 10px;padding:6px 12px;border-radius:999px;background:rgba(255,224,138,.16);color:#ffe08a;font-weight:700;font-size:14px}
+.badge:empty{display:none}
+.pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pills .pill{padding:10px 8px;text-align:center;white-space:nowrap}.pills .pill:last-child:nth-child(odd){grid-column:1/-1}
+.hlinks{display:flex;justify-content:flex-end;gap:14px;margin-top:6px}
+.hlink{background:none;border:0;color:#d6defa;text-decoration:underline;font:inherit;font-size:14px;padding:8px 2px;cursor:pointer;min-height:40px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,var(--g));margin-right:8px;flex:none}
+.chip.subj{display:inline-flex;align-items:center}
+.chip.subj[aria-pressed="true"]{border-color:var(--c);background:var(--soft);background:color-mix(in srgb,var(--c) 20%,var(--card))}
+.bar{border-bottom-color:var(--sc,var(--line))}
+.q{border-top:5px solid var(--sc,var(--line))}
+.pbar i{background:var(--sc,linear-gradient(90deg,#4f7bff,#e0a912))}
+.ring{background:conic-gradient(var(--sc,var(--gold)) var(--p),var(--line) 0)}
+.bar{flex-wrap:wrap}
+.nav button{min-width:0;padding:13px 8px}
+.opt{min-width:0}
+.opt>span{min-width:0;overflow-wrap:anywhere}
+@supports (overflow:clip){body{overflow-x:clip}}
+
+
+/* Premium student and teacher dashboard layouts */
+.dash-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px;border-radius:18px;background:linear-gradient(135deg,#10265f,#1c4b9d);color:#fff;margin:12px 0 16px;box-shadow:var(--sh)}
+.dash-head h1{color:#fff;margin:0 0 5px;font-size:24px}.dash-head p{color:#dce6ff;margin:0;font-size:14px}.dash-kicker{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#f7d77b;font-weight:800;margin-bottom:7px}
+.dash-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 18px}.metric{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 10px;min-width:0;box-shadow:var(--sh)}.metric strong{display:block;font:700 25px/1.2 Poppins,Inter,sans-serif;color:var(--g);overflow-wrap:anywhere}.metric span{display:block;color:var(--mut);font-size:12px;font-weight:700;margin-top:5px}
+.dash-panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:var(--sh)}.dash-panel h2{margin:0 0 12px;color:var(--ink);font:700 16px Poppins,Inter,sans-serif}.dash-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dash-action{border:1px solid var(--line);background:var(--opt);border-radius:13px;padding:13px;text-align:left;min-height:76px;font-weight:700}.dash-action small{display:block;color:var(--mut);font-weight:500;margin-top:4px}.student-welcome{background:linear-gradient(130deg,#10265f,#2456a5);color:#fff;border-radius:18px;padding:19px;margin:12px 0}.student-welcome h1{color:#fff;font-size:23px;margin:0 0 5px}.student-welcome p{color:#dce6ff;margin:0}.dash-list{display:grid;gap:8px}.dash-list .opt{margin:0;border-radius:12px;background:var(--opt)}.teacher-filter{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.teacher-filter .chip{border-radius:999px;padding:8px 13px}.dash-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 8px}.dash-section-title h2{margin:0;color:var(--ink);font:700 16px Poppins,Inter,sans-serif}
+@media(max-width:390px){.dash-metrics{gap:6px}.metric{padding:11px 7px}.metric strong{font-size:21px}.dash-actions{grid-template-columns:1fr}.dash-head{padding:15px}}
+
+/* Dchosen Exam Practice — visual refresh */
+:root{--bg:#f5f7fc;--ink:#14213d;--mut:#65718a;--card:#fff;--line:#e0e6f0;--g:#173b8f;--gt:#fff;--soft:#edf2ff;--gold:#e5ad22;--sh:0 8px 28px rgba(19,45,100,.075);--opt:#f8faff;--line2:#d5deed}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1222;--ink:#edf2ff;--mut:#a6b2ca;--card:#141e33;--line:#293752;--g:#f0bd43;--gt:#201700;--soft:#202e4b;--sh:0 8px 28px rgba(0,0,0,.2);--opt:#192640;--line2:#3a4c6d}}
+:root[data-theme="dark"]{--bg:#0b1222;--ink:#edf2ff;--mut:#a6b2ca;--card:#141e33;--line:#293752;--g:#f0bd43;--gt:#201700;--soft:#202e4b;--sh:0 8px 28px rgba(0,0,0,.2);--opt:#192640;--line2:#3a4c6d}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(45,91,174,.09),transparent 48%),var(--bg);letter-spacing:-.01em}
+#app{max-width:760px;padding:22px 20px 56px}
+h1{font-size:clamp(27px,5vw,34px);letter-spacing:-.8px}
+h2{letter-spacing:.01em}
+.hero{border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:24px;background:linear-gradient(125deg,#0b1c4e 0%,#153d91 58%,#2458b8 100%);box-shadow:0 14px 36px rgba(14,43,105,.2)}
+.hero::after{width:230px;height:230px;right:-55px;top:-90px;background:radial-gradient(circle,rgba(235,184,55,.34),transparent 68%)}
+.hero h1{font-size:clamp(25px,4.5vw,32px);letter-spacing:-.7px}
+.hero .sub{font-size:14px;color:#dbe5ff}
+.hero img{box-shadow:0 4px 15px rgba(0,0,0,.18)}
+.card{border:1px solid var(--line);border-radius:19px;padding:18px 18px 20px;margin:15px 0;box-shadow:var(--sh);transition:transform .18s ease,box-shadow .18s ease}
+.card h2{font-size:17px;font-weight:700}
+.ch{gap:12px;margin-bottom:15px}
+.num{width:32px;height:32px;background:linear-gradient(145deg,#244fa7,#15357f);box-shadow:0 3px 8px rgba(23,59,143,.2)}
+.chip{border:1.5px solid var(--line2);border-radius:13px;padding:11px 15px;background:var(--card);font-size:14px;font-weight:600;transition:border-color .16s,background .16s,transform .16s;}
+.chip:hover{border-color:var(--g);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{border-color:var(--g);background:var(--soft);box-shadow:inset 0 0 0 1px var(--g)}
+.pills{gap:10px}.pills .pill{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.12);border-radius:13px;min-height:44px}
+.go{border-radius:15px;min-height:54px;padding:15px 20px;font-size:16px;letter-spacing:.01em;background:linear-gradient(115deg,#f2c34f,#e3a51a);box-shadow:0 7px 18px rgba(198,139,13,.22);transition:transform .16s,filter .16s,box-shadow .16s}
+.go:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 9px 22px rgba(198,139,13,.28)}
+.go:active{transform:translateY(0)}
+.lnk{font-size:14px;text-underline-offset:3px}
+.q{border:1px solid var(--line);border-top:5px solid var(--sc,var(--line));border-radius:17px;padding:19px;margin:16px 0;box-shadow:var(--sh)}
+.q .stem{font-size:18px;line-height:1.6;font-weight:600;letter-spacing:-.015em}
+.opt{border:1.5px solid var(--line2);border-radius:13px;padding:13px 14px;line-height:1.45;transition:border-color .15s,background .15s;}
+.opt:hover{border-color:var(--g)}
+.opt b{width:28px;height:28px;border-width:1.5px;font-weight:700}
+.opt.sel{box-shadow:inset 0 0 0 1px var(--g)}
+.bar{padding:12px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.timer{font-size:23px;font-variant-numeric:tabular-nums}
+.nav button{border:1.5px solid var(--line2);border-radius:13px;min-height:48px}
+.nav .pri{box-shadow:0 4px 12px rgba(23,59,143,.16)}
+.grid{gap:8px}.grid button{border:1.5px solid var(--line2);border-radius:10px;font-weight:600}
+.grid .done{background:var(--soft);border-color:var(--g)}
+.exp{border-radius:10px;padding:13px 15px;line-height:1.55}
+.prog{height:9px;border-radius:20px;background:var(--line)}
+.ring{width:158px;height:158px}.ring div{width:126px;height:126px;font-size:32px}
+.sec,select{border:1.5px solid var(--line2);border-radius:13px}
+select{min-height:48px}
+.foot{margin-top:38px;padding-top:22px}.foot p{line-height:1.6}
+:focus-visible{outline:3px solid #e8ad26;outline-offset:3px}
+button{touch-action:manipulation}
+@media(max-width:520px){#app{padding:14px 13px 46px}.hero{padding:20px 17px;border-radius:20px}.card{padding:16px 14px 18px;border-radius:16px;margin:12px 0}.chip{padding:10px 12px}.q{padding:15px}.q .stem{font-size:17px}.opt{padding:12px}.go{min-height:52px}.pills .pill{font-size:13px;padding:9px 5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+</style></head><body><div id="app"></div>
+<script>
+const app=document.getElementById("app");
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a){if(x==="class")e.className=a[x];else if(x.startsWith("on"))e[x]=a[x];else if(x==="disabled"){e.disabled=!!a[x]}else e.setAttribute(x,a[x])}k.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c==null?"":c)));return e};
+const view=(...k)=>app.replaceChildren(...k.flat(Infinity).filter(x=>x!=null&&x!==false&&x!==""));
+function rich(t){
+  t=String(t==null?"":t).replace(/\[span_\d+\]\((?:start|end)_span\)/g,"");const out=[],re=/([_^])(?:\{([^}]*)\}|([0-9]+|[A-Za-z+\-]))/g;let last=0,m;
+  while((m=re.exec(t))){if(m.index>last)out.push(t.slice(last,m.index));out.push(h(m[1]==="_"?"sub":"sup",{},m[2]!==undefined?m[2]:m[3]));last=re.lastIndex}
+  if(last<t.length)out.push(t.slice(last));return out;
+}
+const SC={"Mathematics":"#3b82f6","English Language":"#8b5cf6","Physics":"#06b6d4","Chemistry":"#f97316","Biology":"#22c55e"};
+const sc=x=>SC[x]||"var(--g)";
+const TOPICS={"Biology": ["Genetics and Heredity", "Reproduction", "Excretion and Homeostasis", "Respiration and Gas Exchange", "Transport and Circulation", "Nutrition and Digestion", "Coordination and Behaviour", "Ecology", "Evolution and Classification", "Cell Biology"], "Chemistry": ["Organic Chemistry", "Electrochemistry and Redox", "Gas Laws", "Mole Concept and Calculations", "Energy and Rates of Reaction", "Acids, Bases and Salts", "Chemical Bonding", "Metals and Industrial Chemistry", "Water, Air and Separation", "Atomic Structure and Periodic Table"], "Physics": ["Atomic and Nuclear Physics", "Magnetism and Electromagnetism", "Light and Optics", "Waves and Sound", "Electricity", "Heat and Gas Laws", "Gravitation and Pressure", "Work, Energy and Power", "Motion and Forces", "Measurement and Units"], "Mathematics": ["Sets and Logic", "Trigonometry", "Calculus", "Sequences and Series", "Matrices and Vectors", "Coordinate Geometry", "Statistics and Probability", "Geometry and Mensuration", "Algebra", "Number and Numeration"], "English Language": ["Oral English", "Synonyms and Antonyms", "Comprehension", "Essay and Letter Writing", "Vocabulary and Idioms", "Sentence Structure and Grammar"]};
+const SUBJ={"All students":["Mathematics","English Language"],"Science":["Physics","Chemistry","Biology"]};
+const MODES={p10:{n:10,min:0,label:"Practice, 10 questions",info:"No timer. You see the answer and explanation after each question."},m20:{n:20,min:20,label:"Mock, 20 questions",info:"20 questions in 20 minutes. Answers are shown after you submit."},m50:{n:50,min:50,label:"Mock, 50 questions",info:"50 questions in 50 minutes. Answers are shown after you submit."}};
+const cfg={cls:"SS1",std:"WAEC",mode:"p10",subj:"Mathematics",src:"bank",topic:""};
+let S=null,tick=null,cancelled=false;
+const hist=()=>{try{return JSON.parse(localStorage.getItem("eh_hist")||"[]")}catch(e){return[]}};
+const saveHist=r=>{try{localStorage.setItem("eh_hist",JSON.stringify([r,...hist()].slice(0,5)))}catch(e){}};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+
+function chips(key,opts){return h("div",{class:"row"},opts.map(([v,l])=>h("button",{class:"chip","aria-pressed":cfg[key]===v,onclick:()=>{cfg[key]=v;setup()}},l)))}
+
+const card=(n,t,...k)=>h("section",{class:"card"},h("div",{class:"ch"},h("span",{class:"num"},String(n)),h("h2",{},t)),...k);
+function setup(){
+  clearInterval(tick);S=null;closeCalc();
+  if(app.style.removeProperty)app.style.removeProperty("--sc");
+  if(cfgPrev){Object.assign(cfg,cfgPrev);cfgPrev=null}
+  cfg.topic="";
+  const sel=h("div",{class:"row"},Object.values(SUBJ).flat().map(x=>h("button",{class:"chip subj","aria-pressed":cfg.subj===x,style:"--c:"+sc(x),onclick:()=>{cfg.subj=x;setup()}},h("span",{class:"dot"}),x)));
+  view(brand(),
+    card(1,"Choose your class",chips("cls",[["SS1","SS1"],["SS2","SS2"],["SS3","SS3"],["SS1–SS3","SS1–SS3 combined"]])),
+    card(2,"Choose exam standard",chips("std",[["WAEC","WAEC"],["NECO","NECO"],["JAMB","JAMB"]])),
+    card(3,"Choose subject",sel),
+    card(4,"Choose mode",chips("mode",Object.entries(MODES).map(([k,m])=>[k,m.label])),h("p",{class:"mut",style:"margin:10px 0 0"},MODES[cfg.mode].info)),
+    card(5,"Choose question source",
+      chips("src",[["ai","AI-generated questions"],["bank","Teacher question bank"],["mix","Both sources"]]),
+      h("p",{class:"mut",style:"margin:10px 0 0"},cfg.src==="ai"?"AI will create fresh questions for this exam. No teacher-uploaded questions are required. Internet access and the AI service setup are required.":cfg.src==="bank"?"Use questions uploaded and approved by your teacher.":"Combine teacher questions with newly generated AI questions for a wider practice set.")
+    ),
+    h("button",{class:"go",onclick:start},"Start exam"),
+    h("button",{class:"go",style:"margin-top:12px;background:linear-gradient(135deg,#0b1f66,#1f4cc4);color:#fff;box-shadow:none",onclick:comboView},"JAMB combination mode"),
+    h("button",{class:"go",style:"margin-top:12px;background:linear-gradient(135deg,#0b1f66,#1f4cc4);color:#fff;box-shadow:none",onclick:topicsView},"Exam by topic"),
+    h("button",{class:"lnk",onclick:()=>{const c=prompt("Enter your quiz code");if(c)quizIntro(c.trim().toUpperCase().replace(/[^A-Z0-9]/g,""))}},"Have a class quiz code?"),
+    h("button",{class:"lnk",onclick:downloadAll},"Save questions for offline use"),h("p",{id:"offmsg",class:"mut",style:"margin:0"},""),
+    ME&&ME.role==="teacher"?h("div",{},h("button",{class:"lnk",onclick:bankView},"Manage question bank"),h("br"),h("button",{class:"lnk",onclick:sponsorsAdmin},"Manage sponsors")):"",
+    foot());
+  showStreak();loadSponsors();
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function parse(t){const m=t.match(/\[[\s\S]*\]/);if(!m)throw new Error("bad");return JSON.parse(m[0])}
+
+async function generate(n,onProg){
+  const out=[];let guard=0;
+  while(out.length<n&&guard++<n){
+    if(cancelled)throw {code:"cancel"};
+    const k=Math.min(10,n-out.length);
+    const seen=out.slice(-30).map(q=>q.q.slice(0,50)).join(" | ");
+    const tk=await token();
+    let res;try{res=await fetch("/api/generate",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+tk},body:JSON.stringify({subj:cfg.subj,cls:cfg.cls,std:cfg.std,topic:cfg.topic,k,seen})})}catch(e){throw {code:"net"}}
+    if(res.status===401){try{localStorage.removeItem("eh_code")}catch(e){}throw {code:"badcode"}}
+    if(res.status===429)throw {code:"rate_limited"};
+    if(!res.ok)throw {code:"net"};
+    const r=await res.json();
+    let arr=[];try{arr=parse(r.text)}catch(e){continue}
+    for(const q of arr){
+      if(q&&typeof q.q==="string"&&Array.isArray(q.o)&&q.o.length===4&&Number.isInteger(q.a)&&q.a>=0&&q.a<4&&out.length<n){
+        const idx=shuffle([0,1,2,3]);
+        out.push({q:q.q,o:idx.map(i=>String(q.o[i])),a:idx.indexOf(q.a),e:String(q.e||""),ai:true,topic:cfg.topic||undefined});
+      }
+    }
+    onProg(out.length);
+  }
+  if(out.length<Math.min(n,5))throw {code:"few"};
+  return out;
+}
+
+async function start(){
+  cancelled=false;const m=MODES[cfg.mode];
+  const txt=h("p",{class:"mut"},"Preparing your questions…"),bar=h("i");
+  view(h("h1",{},cfg.subj),h("p",{class:"mut"},(cfg.topic||cfg.std)+", "+cfg.cls+". This takes a few seconds."),h("div",{class:"prog"},bar),txt,h("button",{class:"lnk",onclick:()=>{cancelled=true;setup()}},"Cancel"));
+  try{
+    let qs=[],pool=[];
+    if(cfg.src!=="ai"){pool=shuffle((await loadBank(cfg.subj)).filter(b=>cfg.topic?b.topic===cfg.topic:inScope(b)));if(cfg.src==="bank"&&!pool.length)throw {code:"nobank"}}
+    const take=cfg.src==="ai"?0:cfg.src==="bank"?Math.min(m.n,pool.length):Math.min(pool.length,Math.ceil(m.n/2));
+    qs=pool.slice(0,take).map(prep);
+    const need=cfg.src==="bank"?0:m.n-take;
+    if(need>0){const ai=await generate(need,c=>{bar.style.width=(c/need*100)+"%";txt.textContent=c+" of "+need+" new questions ready"});qs=shuffle(qs.concat(ai))}
+    if(cancelled)return;
+    S={qs,ans:qs.map(()=>null),flag:qs.map(()=>false),i:0,m,start:Date.now(),end:m.min?Date.now()+m.min*60000:0};
+    if(m.min){tick=setInterval(()=>{const t=Math.max(0,Math.round((S.end-Date.now())/1000));const el=document.getElementById("tm");if(el){el.textContent=fmt(t);el.className="timer"+(t<60?" crit":t<300?" warn":"")}if(t<=0)finish()},500)}
+    exam();
+  }catch(e){
+    if(e&&e.code==="cancel")return;
+    const msg=e&&e.code==="nobank"?"No bank questions match this class, standard and subject yet. Add some under Manage question bank, or switch the source to AI generated.":e&&e.code==="badcode"?"Your login has expired. Sign out, log in again and retry.":e&&e.code==="rate_limited"?"Too many requests right now. Wait a minute and try again.":"AI questions could not be loaded. Check your internet connection and make sure the ANTHROPIC_API_KEY, SUPABASE_URL and SUPABASE_ANON_KEY are set in Cloudflare Pages → Settings → Variables and Secrets, then redeploy. You can use Teacher question bank meanwhile.";
+    view(h("h1",{},"Could not start"),h("div",{class:"err"},msg),h("button",{class:"go",onclick:start},"Try again"),h("button",{class:"lnk",onclick:setup},"Back"));
+  }
+}
+
+function exam(){
+  const {qs,i,m}=S,q=qs[i],practice=!m.min,locked=practice&&S.ans[i]!==null;
+  const L="ABCD";
+  if(S.quiz)quizSave();
+  const opts=q.o.map((t,k)=>{
+    let c="opt";
+    if(locked){if(k===q.a)c+=" ok";else if(k===S.ans[i])c+=" bad"}else if(S.ans[i]===k)c+=" sel";
+    return h("button",{class:c,onclick:()=>{if(locked)return;S.ans[i]=k;exam()}},h("b",{},L[k]),h("span",{},...rich(t)));
+  });
+  const done=S.ans.filter(a=>a!==null).length;
+  const last=i===qs.length-1;
+  const g=S.groups?S.groups.find(x=>i>=x.start&&i<x.start+x.n):null,gs=g?g.start:0,gn=g?g.n:qs.length,sj=g?g.name:(q.subj||cfg.subj);
+  if(app.style.setProperty)app.style.setProperty("--sc",sc(sj));
+  view(
+    h("div",{class:"bar"},h("span",{class:"mut"},S.quiz?S.quiz.title+", class quiz":S.groups?sj:sj+", "+(cfg.topic||cfg.std)),CALC_SUBJ.includes(sj)?h("button",{class:"chip",style:"padding:6px 12px;min-height:36px",onclick:toggleCalc},"Calculator"):"",m.min?h("span",{id:"tm",class:"timer"},fmt(Math.max(0,Math.round((S.end-Date.now())/1000)))):h("span",{class:"mut"},done+" answered")),
+    S.groups?h("div",{class:"row",style:"margin:10px 0 0"},S.groups.map(x=>h("button",{class:"chip subj","aria-pressed":x===g,style:"padding:8px 12px;min-height:40px;--c:"+sc(x.name),onclick:()=>{S.i=x.start;exam()}},h("span",{class:"dot"}),x.name.replace(" Language","")))):"",
+    h("p",{class:"mut",style:"margin:12px 0 0"},"Question "+(i-gs+1)+" of "+gn),h("div",{class:"pbar"},h("i",{style:"width:"+((i-gs+1)/gn*100)+"%"})),
+    h("div",{class:"q"},h("p",{class:"mut",style:"margin:0 0 6px"},q.ai?"AI Tutor question":"Teacher question"),h("p",{class:"stem"},...rich(q.q)),q.image?imgEl(q.image):"",opts,locked&&q.e?h("div",{class:"exp"},S.ans[i]===q.a?"Correct. ":"The answer is "+L[q.a]+". ",...rich(q.e)):"",h("button",{class:"lnk",style:"font-size:14px",onclick:()=>report(q)},"Report a problem")),
+    h("div",{class:"nav"},
+      h("button",{onclick:()=>{S.i=Math.max(0,i-1);exam()},disabled:i===0},"Previous"),
+      m.min?h("button",{onclick:()=>{S.flag[i]=!S.flag[i];exam()}},S.flag[i]?"Unflag":"Flag"):"",
+      last?h("button",{class:"pri",onclick:()=>confirmEnd()},"Submit"):h("button",{class:"pri",onclick:()=>{S.i=i+1;exam()}},"Next")),
+    m.min?h("details",{},h("summary",{},"All questions"),h("div",{class:"grid"},qs.map((_,k)=>k).filter(k=>k>=gs&&k<gs+gn).map(k=>h("button",{class:(S.ans[k]!==null?"done ":"")+(k===i?"cur ":"")+(S.flag[k]?"flag":""),onclick:()=>{S.i=k;exam()},"aria-label":"Question "+(k+1)},String(k-gs+1)))),h("button",{class:"go",style:"margin-top:16px",onclick:confirmEnd},"Submit exam")):h("button",{class:"lnk",style:"margin-top:14px",onclick:confirmEnd},"Finish now")
+  );
+}
+function confirmEnd(){const un=S.ans.filter(a=>a===null).length;if(!un||confirm(un+" question"+(un>1?"s are":" is")+" unanswered. Submit anyway?"))finish()}
+
+function finish(){
+  if(S&&S.quiz){quizSubmit();return}
+  if(!S||S.done)return;S.done=true;clearInterval(tick);closeCalc();
+  const {qs,ans}=S,svmsg=h("p",{class:"mut"}),n=qs.length,score=ans.filter((a,k)=>a===qs[k].a).length,pct=Math.round(score/n*100);
+  const secs=Math.round((Date.now()-S.start)/1000);
+  if(app.style.setProperty)app.style.setProperty("--sc",S.groups?"var(--gold)":sc(cfg.subj));
+  const cb=S.groups?S.groups.map(g=>{let c=0;for(let k=g.start;k<g.start+g.n;k++)if(ans[k]===qs[k].a)c++;return {name:g.name,c,n:g.n,pe:g.n?c/g.n*100:0}}):null;
+  const est=cb?Math.round(cb.reduce((a,x)=>a+x.pe,0)):0;
+  saveHist({subj:cfg.subj,std:cfg.std,cls:cfg.cls,score,n,date:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"})});
+  const tm={};qs.forEach((q,k)=>{if(!q.topic)return;const sj=q.subj||cfg.subj,key=sj+"|"+q.topic;(tm[key]=tm[key]||{subject:sj,topic:q.topic,correct:0,total:0});tm[key].total++;if(ans[k]===q.a)tm[key].correct++});
+  if(!S.retry)saveTopics(Object.values(tm));
+  if(!S.retry)saveResult({subject:cfg.subj,std:cfg.std,cls:cfg.cls,mode:cfg.mode,score,total:n,secs});
+  const msg=pct>=70?"Excellent work.":pct>=50?"Good effort. Review the ones you missed.":"Keep practising. Read each explanation below.";
+  const share=()=>{const t=(cb?"I scored about "+est+"/400 in a JAMB combination practice on Dchosen Exam Practice. Can you beat me? ":"I scored "+score+"/"+n+" ("+pct+"%) in "+cfg.subj+" ("+cfg.std+" practice) on Dchosen Exam Practice. Can you beat me? ")+location.origin;window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")};
+  const wrong=qs.filter((q,k)=>ans[k]!==q.a);
+  const retry=()=>{const w=wrong.map(prep);S={qs:w,ans:w.map(()=>null),flag:w.map(()=>false),i:0,m:{n:w.length,min:0},start:Date.now(),end:0,retry:true};exam()};
+  let only=false;
+  const saveAI=async()=>{try{const cur=await loadBank(cfg.subj,true),have=new Set(cur.map(x=>x.q)),add=qs.filter(x=>x.ai&&!have.has(x.q)).map(x=>({q:x.q,o:x.o,a:x.a,e:x.e,ai:true,cls:cfg.cls==="SS1–SS3"?"Any":cfg.cls,std:cfg.std}));await addBank(cfg.subj,add);svmsg.textContent=add.length+" questions saved to the bank."}catch(e){svmsg.textContent="Could not save. Only the teacher can save questions."}};
+  const list=h("div");
+  const draw=()=>list.replaceChildren(...qs.map((q,k)=>({q,k})).filter(({q,k})=>!only||ans[k]!==q.a).map(({q,k})=>{
+    const L="ABCD",ok=ans[k]===q.a;
+    return h("div",{class:"q"},h("p",{class:"mut"},(q.subj?q.subj+", ":"")+"Question "+(k+1)+(ok?": correct":ans[k]===null?": not answered":": wrong")+(q.ai?", AI Tutor":", Teacher")),h("p",{class:"stem"},...rich(q.q)),q.image?imgEl(q.image):"",
+      h("div",{class:"opt ok"},h("b",{},L[q.a]),h("span",{},...rich(q.o[q.a]))),
+      !ok&&ans[k]!==null?h("div",{class:"opt bad"},h("b",{},L[ans[k]]),h("span",{},...rich(q.o[ans[k]]))):"",
+      q.e?h("div",{class:"exp"},...rich(q.e)):"",h("button",{class:"lnk",style:"font-size:14px",onclick:()=>report(q)},"Report a problem"));
+  }));
+  draw();
+  view(
+    h("h1",{},"Results"),h("p",{class:"mut"},cb?"JAMB combination: "+cb.map(x=>x.name).join(", "):cfg.subj+", "+(cfg.topic||cfg.std)+", "+cfg.cls),
+    h("div",{class:"ring",style:"--p:"+(cb?est/4:pct)+"%"},h("div",{},cb?String(est):pct+"%")),h("p",{style:"text-align:center;font-size:20px;margin:4px 0"},cb?"Estimated score: "+est+" out of 400. "+msg:score+" out of "+n+". "+msg),
+    cb?h("div",{},cb.map(x=>bar(x.name+" ("+x.c+"/"+x.n+")",Math.round(x.pe)+"%",x.pe,sc(x.name))),h("p",{class:"mut",style:"font-size:13px"},"This is a practice estimate. Real JAMB scores are standardised, so your actual score may differ.")):"",h("p",{class:"mut",style:"text-align:center"},"Time used: "+fmt(secs)),
+    h("button",{class:"go",style:"margin:0 0 12px",onclick:share},"Share my score on WhatsApp"),
+    h("div",{class:"nav"},h("button",{class:"pri",onclick:cfg.mode==="combo"?comboStart:start},"New questions"),h("button",{onclick:setup},"Change setup")),
+    wrong.length&&!S.retry?h("button",{class:"go",style:"margin-top:12px",onclick:retry},"Retry the "+wrong.length+" I missed"):"",
+    qs.some(q=>q.ai)&&ME&&ME.role==="teacher"?h("div",{},h("button",{class:"lnk",onclick:saveAI},"Save the AI questions to the bank"),svmsg):"",
+    h("h2",{},"Review"),
+    h("button",{class:"chip","aria-pressed":"false",onclick:e=>{only=!only;e.target.setAttribute("aria-pressed",only);draw()}},"Show only questions I missed"),
+    list
+  );
+  window.scrollTo(0,0);
+}
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const rowToQ=r=>({id:r.id,q:r.q,o:r.o,a:r.a,e:r.e||"",ai:!!r.ai,cls:r.cls,std:r.std,topic:r.topic||"",image:r.image||""});
+async function loadBank(subj,force){
+  const k="eh_off_"+slug(subj);let c=null;
+  try{c=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}
+  if(c&&c.items&&!force&&Date.now()-c.t<12*3600*1000)return c.items;
+  if(navigator.onLine){
+    try{
+      const {data,error}=await SB.from("bank").select("*").eq("subject",subj).order("id").range(0,1999);
+      if(!error&&data){const items=data.map(rowToQ);try{localStorage.setItem(k,JSON.stringify({t:Date.now(),items}))}catch(e){}return items}
+    }catch(e){}
+  }
+  return c&&c.items?c.items:[];
+}
+async function addBank(subj,items){
+  const rows=items.map(x=>({subject:subj,cls:x.cls||"Any",std:x.std||"Any",q:x.q,o:x.o,a:x.a,e:x.e||"",ai:!!x.ai,topic:x.topic||null,image:x.image||null}));
+  for(let i=0;i<rows.length;i+=100){const {error}=await SB.from("bank").insert(rows.slice(i,i+100));if(error)throw error}
+}
+const inScope=b=>(cfg.cls==="SS1–SS3"||b.cls===cfg.cls||b.cls==="Any")&&(b.std==="Any"||b.std===cfg.std);
+const prep=b=>{const idx=shuffle([0,1,2,3]);return {q:b.q,o:idx.map(i=>b.o[i]),a:idx.indexOf(b.a),e:b.e||"",ai:!!b.ai,subj:b.subj,topic:b.topic,image:b.image}};
+function parseQs(t){
+  const out=[],bad=[];
+  t=t.replace(/\[span_\d+\]\((?:start|end)_span\)/g,"");
+  t.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).forEach((b,n)=>{
+    let q="",o=[],a=-1,e="",topic="",image="",mode="q",m;
+    for(const ln of b.split("\n").map(x=>x.trim()).filter(Boolean)){
+      if((m=ln.match(/^image\s*[:=]\s*(\S+)/i))){image=m[1].trim();mode="x"}
+      else if((m=ln.match(/^topic\s*[:=]\s*(.*)/i))){topic=m[1].trim();mode="x"}
+      else if((m=ln.match(/^ans(?:wer)?\s*[:=-]?\s*\(?([A-Da-d])\b/i))){a="ABCD".indexOf(m[1].toUpperCase());mode="x"}
+      else if((m=ln.match(/^expl?(?:ain|anation)?\s*[:=-]\s*(.*)/i))){e=m[1];mode="e"}
+      else if(mode!=="e"&&(m=ln.match(/^\(?([A-Da-d])[).:]\s*(.*)/))){o["ABCD".indexOf(m[1].toUpperCase())]=m[2];mode="o"}
+      else if(mode==="e")e+=" "+ln;
+      else if(mode==="q")q+=(q?"\n":"")+ln.replace(/^(?:Q(?:uestion)?\s*\d*\s*[:.)]\s*|\d+[.)]\s+)/i,"");
+    }
+    if(q&&a>=0&&[0,1,2,3].every(i=>o[i]))out.push({q,o:[0,1,2,3].map(i=>o[i]),a,e,topic,image});else bad.push(n+1);
+  });
+  return {out,bad};
+}
+async function bankView(draft){
+  const fld="width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)";
+  const pick=(opts,val,fn)=>h("select",{onchange:e=>fn(e.target.value)},opts.map(([v,l])=>{const o=h("option",{value:v},l);if(v===val)o.selected=true;return o}));
+  const subs=Object.values(SUBJ).flat().map(x=>[x,x]);
+  const msg=h("p",{class:"mut"}),list=h("div"),count=h("h2",{});
+  const ta=h("textarea",{rows:"10",style:fld,placeholder:"Q: What is the SI unit of force?\nA) Joule\nB) Newton\nC) Watt\nD) Pascal\nAnswer: B\nExplain: Force is measured in newtons."});
+  ta.value=draft||"";
+  let unt=false,srch="",imgOnly=false;
+  const sb=h("input",{placeholder:"Search questions by a word…",style:FLD+";margin:0 0 8px",oninput:e=>{srch=e.target.value.trim().toLowerCase();refresh()}});
+  const pickImg=it=>{const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.onchange=async()=>{if(!fi.files[0])return;msg.textContent="Uploading picture…";try{await attachImage(it,fi.files[0]);msg.textContent="Picture saved."}catch(e){msg.textContent="Could not upload. Check the storage setup and that you are the teacher."}refresh()};fi.click()};
+  const ins=c=>{const p=ta.selectionStart==null?ta.value.length:ta.selectionStart,e=ta.selectionEnd==null?p:ta.selectionEnd;ta.setRangeText(c,p,e,"end");ta.focus()};
+  const symBar=h("div",{class:"row",style:"margin:8px 0"},["_","^","₂","₃","²","³","⁺","⁻","→","⇌","°","Δ","×","÷","√","π","≥","≤","≈","µ","α","β"].map(c=>h("button",{type:"button",class:"chip",style:"padding:6px 12px;min-height:40px",onclick:()=>ins(c)},c)));
+  const refresh=async()=>{
+    const all=await loadBank(cfg.subj,true),items=all.filter(x=>(!unt||!x.topic)&&(!srch||x.q.toLowerCase().includes(srch))&&(!imgOnly||x.image)).slice(0,100);
+    count.textContent=cfg.subj+": "+all.length+" question"+(all.length===1?"":"s")+" in the bank, "+all.filter(x=>x.topic).length+" with a topic"+(all.length>100?" (showing the first 100)":"");
+    list.replaceChildren(...items.map(it=>h("div",{class:"sec",style:"margin-bottom:8px"},h("p",{style:"margin:0 0 6px"},...rich(it.q.slice(0,140))),h("p",{class:"mut",style:"margin:0"},(it.topic?it.topic+", ":"")+it.cls+", "+it.std+", answer "+"ABCD"[it.a]+(it.ai?", AI Tutor, not yet checked":", Teacher")),
+      TOPICS[cfg.subj]?h("select",{style:"margin-top:6px;padding:8px;font-size:15px",onchange:async e=>{const v=e.target.value;if(!v)return;const {error}=await SB.from("bank").update({topic:v==="__none"?null:v}).eq("id",it.id);if(error)msg.textContent="Could not set the topic.";refresh()}},h("option",{value:""},it.topic?"Change topic…":"Set topic…"),...TOPICS[cfg.subj].map(t=>h("option",{value:t},t)),h("option",{value:"__none"},"Clear topic")):"",
+      h("div",{style:"margin-top:6px"},it.image?h("img",{src:imgUrl(it.image),alt:"",height:"48",style:"vertical-align:middle;margin-right:8px;border-radius:6px;background:#fff"}):"",h("button",{class:"lnk",style:"padding:4px 8px",onclick:()=>pickImg(it)},it.image?"Change picture":"Add picture"),it.image?h("button",{class:"lnk",style:"padding:4px 8px",onclick:async()=>{try{await removeImage(it)}catch(e){msg.textContent="Could not remove the picture."}refresh()}},"Remove picture"):""),
+      h("select",{style:"margin-top:6px;padding:8px;font-size:15px",onchange:async e=>{const v=e.target.value;if(!v)return;if(!confirm("Move this question to "+v+"?")){e.target.value="";return}const {error}=await SB.from("bank").update({subject:v}).eq("id",it.id);if(error)msg.textContent="Could not move it.";refresh()}},h("option",{value:""},"Move to another subject…"),...subs.filter(x=>x[0]!==cfg.subj).map(([v,l])=>h("option",{value:v},l))),
+      it.ai?h("button",{class:"lnk",onclick:async()=>{const {error}=await SB.from("bank").update({ai:false}).eq("id",it.id);if(error)msg.textContent="Could not update.";refresh()}},"Approve as teacher question"):"",
+      h("button",{class:"lnk",onclick:async()=>{const {error}=await SB.from("bank").delete().eq("id",it.id);if(error)msg.textContent="Could not delete.";refresh()}},"Delete"))));
+  };
+  let local=null;try{local=JSON.parse(localStorage.getItem("eh_bank_local")||"null")}catch(e){}
+  const nLocal=local?Object.values(local).reduce((n,a)=>n+(a||[]).length,0):0;
+  const migrate=async()=>{
+    try{
+      const names=Object.fromEntries(Object.values(SUBJ).flat().map(x=>[slug(x),x]));
+      for(const [k,items] of Object.entries(local)){if(items&&items.length&&names[k])await addBank(names[k],items)}
+      localStorage.removeItem("eh_bank_local");msg.textContent="Done. Your saved questions are now in the database.";refresh();
+    }catch(e){msg.textContent="Could not move them. Check you are logged in as the teacher and try again."}
+  };
+  view(
+    h("h1",{},"Question bank"),
+    h("p",{class:"mut"},"Questions you add are saved in the database and appear for students on any phone or browser. Students get them when the source is set to Teacher questions or Both. AI Tutor questions you save here stay labelled as AI until you approve them."),
+    nLocal?h("div",{class:"card"},h("p",{style:"margin:0 0 8px"},nLocal+" question"+(nLocal>1?"s are":" is")+" saved only on this device."),h("button",{class:"go",onclick:migrate},"Move them to the database")):"",
+    h("h2",{},"Subject"),pick(subs,cfg.subj,v=>{cfg.subj=v;BF.topic="";bankView(ta.value)}),
+    h("h2",{},"Class and standard for these questions"),
+    h("div",{class:"row"},pick([["SS1","SS1"],["SS2","SS2"],["SS3","SS3"],["Any","Any class"]],BF.cls,v=>BF.cls=v),pick([["Any","Any standard"],["WAEC","WAEC"],["NECO","NECO"],["JAMB","JAMB"]],BF.std,v=>BF.std=v)),
+    TOPICS[cfg.subj]?h("div",{},h("h2",{},"Topic for these questions"),pick([["","No topic"],...TOPICS[cfg.subj].map(t=>[t,t])],BF.topic||"",v=>{BF.topic=v})):"",
+    h("h2",{},"Paste questions"),symBar,ta,
+    h("p",{class:"mut",style:"margin-top:8px"},"Leave a blank line between questions. Each needs four options (A to D) and an Answer line. Explain is optional. For small numbers use _ and ^, for example H_2O, x^2, SO_4^{2-}, 10^{-3}. Use braces when there is a plus or minus. Optional lines: Topic: name, and Image: a picture link. You can also attach pictures from the list below."),
+    h("button",{class:"go",style:"margin-top:8px",onclick:async()=>{
+      const {out,bad}=parseQs(ta.value);
+      if(!out.length){msg.textContent="No valid questions found. Check the format below the box.";return}
+      try{
+        const cur=await loadBank(cfg.subj,true),have=new Set(cur.map(x=>x.q));
+        const add=out.filter(x=>!have.has(x.q)).map(x=>({...x,cls:BF.cls,std:BF.std,topic:x.topic||BF.topic||null}));
+        if(!add.length){msg.textContent="Those questions are already in the bank.";return}
+        if(!confirm("Add "+add.length+" question"+(add.length>1?"s":"")+" to "+cfg.subj+" ("+BF.cls+", "+BF.std+")?"))return;
+        await addBank(cfg.subj,add);
+        msg.textContent=add.length+" added"+(out.length-add.length?", "+(out.length-add.length)+" duplicates skipped":"")+(bad.length?". Could not read question "+bad.join(", "):"")+". Saved to the database.";
+        ta.value="";refresh();
+      }catch(e){msg.textContent="Could not save. Make sure you are logged in as the teacher."}
+    }},"Add to bank"),
+    msg,count,sb,h("button",{class:"chip","aria-pressed":"false",style:"margin:0 8px 8px 0",onclick:e=>{imgOnly=!imgOnly;e.target.setAttribute("aria-pressed",imgOnly);refresh()}},"Only questions with pictures"),h("button",{class:"chip","aria-pressed":"false",style:"margin-bottom:8px",onclick:e=>{unt=!unt;e.target.setAttribute("aria-pressed",unt);refresh()}},"Show only questions without a topic"),list,
+    h("button",{class:"lnk",onclick:setup},"Back")
+  );
+  refresh();
+}
+const BF={cls:"SS1",std:"Any",topic:""};
+const SB=(window.CFG&&CFG.SUPA_URL&&window.supabase)?supabase.createClient(CFG.SUPA_URL,CFG.SUPA_KEY):null;
+let ME=null,instEv=null,DF="All",REC=false;
+if(SB)SB.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY"){REC=true;if(window.__sp)newPwView()}});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+const token=async()=>{const {data}=await SB.auth.getSession();return data.session?data.session.access_token:""};
+const uname=u=>u.trim().toLowerCase();
+const FLD="width:100%;font:inherit;padding:12px;margin-top:10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)";
+const pc=r=>r.total?Math.round(r.score/r.total*100):0;
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+const dt=s=>new Date(s).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const stat=(v,l)=>h("div",{class:"sec",style:"flex:1;text-align:center"},h("b",{style:"font-size:24px;display:block"},String(v)),h("span",{class:"mut"},l));
+const bar=(l,v,p,c)=>h("div",{style:"margin:10px 0"},h("div",{class:"row",style:"justify-content:space-between"},h("span",{},l),h("b",{},v)),h("div",{class:"prog",style:"margin:4px 0"},h("i",{style:"width:"+p+"%"+(c?";background:"+c:"")})));
+function bySubj(rs){const m={};rs.forEach(r=>{(m[r.subject]=m[r.subject]||[]).push(pc(r))});return Object.entries(m).map(([s,a])=>({s,n:a.length,avg:avg(a)})).sort((a,b)=>a.avg-b.avg)}
+function trend(rs){
+  const a=rs.slice(0,10).reverse().map(pc);if(a.length<2)return "";
+  const N="http://www.w3.org/2000/svg",sv=document.createElementNS(N,"svg"),pl=document.createElementNS(N,"polyline"),st=300/(a.length-1);
+  sv.setAttribute("viewBox","-4 -4 308 88");sv.setAttribute("style","width:100%;height:100px");
+  pl.setAttribute("points",a.map((v,i)=>(i*st).toFixed(1)+","+(80-v/100*80).toFixed(1)).join(" "));
+  pl.setAttribute("fill","none");pl.setAttribute("stroke","var(--g)");pl.setAttribute("stroke-width","3");sv.append(pl);return sv;
+}
+async function saveResult(r){
+  if(!SB||!ME)return;
+  const rec={...r,user_id:ME.id};let ok=false;
+  if(navigator.onLine){try{const {error}=await SB.from("results").insert(rec);ok=!error}catch(e){}}
+  if(!ok){try{const q=JSON.parse(localStorage.getItem("eh_pending")||"[]");q.push({...rec,created_at:new Date().toISOString()});localStorage.setItem("eh_pending",JSON.stringify(q))}catch(e){}}
+}
+async function flushPending(){
+  if(!SB||!ME||!navigator.onLine)return;
+  flushTopics();
+  let q=[];try{q=JSON.parse(localStorage.getItem("eh_pending")||"[]")}catch(e){}
+  const mine=q.filter(x=>x.user_id===ME.id),rest=q.filter(x=>x.user_id!==ME.id);
+  if(!mine.length)return;
+  const {error}=await SB.from("results").insert(mine);
+  if(!error){try{localStorage.setItem("eh_pending",JSON.stringify(rest))}catch(e){}}
+}
+function themeNow(){const t=document.documentElement.dataset.theme;return t?t:(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}
+function toggleTheme(){const n=themeNow()==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("eh_theme",n)}catch(e){}setup()}
+async function signOut(){try{localStorage.removeItem("eh_me")}catch(e){}await SB.auth.signOut();ME=null;authView()}
+function brand(){
+  const nav=[h("button",{class:"pill",onclick:studentDash},"My dashboard")];
+  if(ME&&ME.role==="teacher"){nav.push(h("button",{class:"pill",onclick:dash},"Dashboard"));nav.push(h("button",{class:"pill",onclick:quizzesView},"Quizzes"))}
+  if(instEv)nav.push(h("button",{class:"pill",onclick:()=>{instEv.prompt();instEv=null}},"Install app"));
+  const ios=/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone;
+  return h("header",{class:"hero"},h("div",{class:"hl"},h("img",{src:"logo.png",width:"84",height:"84",alt:"Dchosen Exam Practice logo"}),h("div",{},h("h1",{},"Dchosen Exam Practice"),h("p",{class:"sub"},"Practice CBT for WAEC, NECO and JAMB"))),
+    ME?h("p",{class:"hi"},"Welcome, "+String(ME.full_name).split(" ")[0]+(ME.class?" ("+ME.class+")":"")):"",
+    h("p",{id:"streak",class:"badge"}),
+    h("div",{class:"pills"},nav),
+    h("div",{class:"hlinks"},h("button",{class:"hlink",onclick:toggleTheme},themeNow()==="dark"?"Light mode":"Dark mode"),h("button",{class:"hlink",onclick:signOut},"Sign out")),
+    ios?h("p",{class:"sub",style:"margin-top:10px;font-size:14px"},"To install on iPhone: tap Share, then Add to Home Screen."):"");
+}
+const foot=()=>h("footer",{class:"foot"},h("div",{id:"spons"}),h("img",{src:"logo.png",width:"52",height:"52",alt:"",style:"border-radius:12px"}),h("p",{class:"slogan"},"Learning with Purpose. Achieving with Excellence."),
+  h("p",{style:"font-weight:700;font-size:14px"},"Created by Dchosen Digital Media Concept"),
+  h("p",{class:"mut"},"For enquiries:"),
+  h("div",{class:"row",style:"justify-content:center"},
+    h("button",{class:"cta",onclick:supportView},"Sponsor us"),
+    h("a",{class:"cta",href:"mailto:dchosenmedia@gmail.com"},"Email"),
+    h("a",{class:"cta",href:"tel:+2348100344535"},"Call"),
+    h("a",{class:"cta",href:"https://wa.me/2348100344535",target:"_blank",rel:"noopener"},"WhatsApp")),
+  h("p",{class:"mut"},"dchosenmedia@gmail.com, +234 810 034 4535"),
+  h("button",{class:"lnk",style:"font-size:13px",onclick:legal},"Privacy Policy and Terms"),
+  h("p",{class:"mut"},"© Dchosen Edu Solutions. Independent practice platform. Not affiliated with WAEC, NECO or JAMB."));
+function pwBox(ph,ac){
+  const i=h("input",{placeholder:ph,type:"password",autocomplete:ac,style:FLD+";padding-right:78px"});
+  const b=h("button",{type:"button",class:"lnk",style:"position:absolute;right:6px;top:10px;height:50px;padding:0 10px;font-size:15px",onclick:()=>{const sh=i.type==="password";i.type=sh?"text":"password";b.textContent=sh?"Hide":"Show"}},"Show");
+  const w=h("div",{style:"position:relative"},i,b);w.input=i;return w;
+}
+function authView(up=false,msg=""){
+  const inp=(ph,type,ac)=>h("input",{placeholder:ph,type,autocomplete:ac,style:FLD});
+  const name=inp("Full name","text","name"),user=inp("Gmail address","email","email"),pwb=pwBox("Password (6 or more characters)",up?"new-password":"current-password"),pw=pwb.input;
+  const cls=h("select",{style:FLD},["SS1","SS2","SS3"].map(c=>h("option",{value:c},c)));
+  const m=h("p",{class:"mut",style:"color:var(--red)"},msg),cap=capBox();
+  view(h("div",{class:"hero c"},h("img",{src:"logo.png",width:"128",height:"128",class:"big",alt:"Dchosen Exam Practice logo"}),h("h1",{},"Dchosen Exam Practice"),h("p",{class:"sub"},"Practice CBT for WAEC, NECO and JAMB"),h("p",{class:"slogan"},"Learning with Purpose. Achieving with Excellence.")),
+    pendingQuiz()?h("p",{class:"mut",style:"text-align:center"},"Log in or create an account to open your class quiz."):"",h("h2",{},up?"Create your account":"Log in"),up?name:"",up?cls:"",user,pwb,m,up?h("p",{class:"mut",style:"font-size:13px"},"By signing up you agree to the ",h("button",{class:"lnk",style:"padding:0;font-size:13px",onclick:legal},"Privacy Policy and Terms"),"."):"",cap,
+    h("button",{class:"go",onclick:async()=>{
+      if(!/^\S+@\S+\.\S+$/.test(user.value.trim())||pw.value.length<6||(up&&!name.value.trim())){m.textContent="Fill every field with a valid Gmail address. The password needs 6 or more characters.";return}
+      if(cap&&!capTok){m.textContent="Please complete the check above first.";return}
+      const email=uname(user.value);
+      const r=up?await SB.auth.signUp({email,password:pw.value,options:{data:{full_name:name.value.trim(),class:cls.value},captchaToken:capTok||undefined}}):await SB.auth.signInWithPassword({email,password:pw.value,options:{captchaToken:capTok||undefined}});
+      if(r.error&&cap){capTok="";try{window.turnstile.reset()}catch(e){}}
+      if(r.error){m.textContent=/already/i.test(r.error.message)?"That email is already registered. Log in instead.":/invalid/i.test(r.error.message)?"Wrong email or password.":r.error.message;return}
+      boot();
+    }},up?"Sign up":"Log in"),
+    !up?h("button",{class:"lnk",onclick:async()=>{
+      if(!/^\S+@\S+\.\S+$/.test(user.value.trim())){m.textContent="Type your Gmail address above first, then tap Forgot password.";return}
+      if(cap&&!capTok){m.textContent="Please complete the check above first.";return}
+      const {error}=await SB.auth.resetPasswordForEmail(user.value.trim().toLowerCase(),{redirectTo:location.origin,captchaToken:capTok||undefined});
+      if(cap){capTok="";try{window.turnstile.reset()}catch(e){}}
+      m.style.color=error?"var(--red)":"var(--g)";m.textContent=error?"Could not send the email. Try again in a few minutes.":"If that email has an account, a reset link is on its way. Check your inbox and spam folder.";
+    }},"Forgot password?"):"",
+    h("button",{class:"lnk",onclick:()=>authView(!up)},up?"I already have an account":"Create a new account"),foot());
+  loadSponsors();
+}
+async function progress(uid,name,back){
+  view(h("h1",{},name),h("p",{class:"mut"},"Loading…"));
+  const {data,error}=await SB.from("results").select("*").eq("user_id",uid).order("created_at",{ascending:false}).limit(300);
+  const {data:tr}=await SB.from("topic_results").select("*").eq("user_id",uid).limit(3000);
+  const rs=data||[],sj=bySubj(rs),tops=topicAgg(tr||[]);
+  view(h("button",{class:"lnk",onclick:back},"Back"),h("h1",{},name),
+    !rs.length?h("p",{class:"mut"},error?"Could not load results.":"No exams yet. Finish an exam and your progress shows here."):h("div",{},
+      h("div",{class:"row"},stat(rs.length,"exams"),stat(avg(rs.map(pc))+"%","average"),stat(Math.max(...rs.map(pc))+"%","best")),
+      h("h2",{},"Last 10 scores"),trend(rs),
+      h("h2",{},"By subject"),sj.map(x=>bar(x.s+" ("+x.n+")",x.avg+"%",x.avg,sc(x.s))),
+      sj.length>1?h("p",{class:"mut"},"Needs most work: "+sj[0].s+"."):"",
+      tops.length?h("div",{},h("h2",{},"By topic, weakest first"),tops.slice(0,12).map(x=>h("div",{},bar(x.topic+" ("+x.subject+", "+x.c+"/"+x.n+")",x.p+"%",x.p,sc(x.subject)),uid===ME.id?h("button",{class:"lnk",style:"padding:0 0 6px",onclick:()=>practiceTopic(x.subject,x.topic)},"Practice this topic"):""))):"",
+      h("h2",{},"Recent exams"),rs.slice(0,10).map(r=>h("div",{class:"sec",style:"margin-bottom:8px"},dt(r.created_at)+": "+r.subject+", "+r.std+", "+r.score+"/"+r.total+" ("+pc(r)+"%)"))));
+}
+async function studentDash(){
+  if(!ME){setup();return}
+  view(h("button",{class:"lnk",onclick:setup},"← Back to practice"),h("p",{class:"mut"},"Loading your learning dashboard…"));
+  let rs=[],tr=[];
+  if(SB&&navigator.onLine){
+    const [r,t]=await Promise.all([SB.from("results").select("*").eq("user_id",ME.id).order("created_at",{ascending:false}).limit(100),SB.from("topic_results").select("*").eq("user_id",ME.id).limit(2000)]);
+    rs=r.data||[];tr=t.data||[];
+  }else{rs=hist()||[]}
+  const topics=topicAgg(tr),average=rs.length?avg(rs.map(pc)):0,best=rs.length?Math.max(...rs.map(pc)):0;
+  const recent=rs.slice(0,5);
+  view(h("button",{class:"lnk",onclick:setup},"← Back to practice"),
+    h("section",{class:"student-welcome"},h("div",{class:"dash-kicker"},"STUDENT LEARNING SPACE"),h("h1",{},"Your learning dashboard"),h("p",{},"Keep practising, track your progress and build confidence one exam at a time.")),
+    h("div",{class:"dash-metrics"},metric(rs.length,"Exams completed"),metric(rs.length?average+"%":"—","Average score"),metric(rs.length?best+"%":"—","Personal best")),
+    h("section",{class:"dash-panel"},h("h2",{},"Ready for another challenge?"),h("div",{class:"dash-actions"},
+      action("Start exam","Choose a subject and begin",setup),action("Practise by topic","Focus on a topic",topicsView),action("JAMB combination","Practise your subject mix",comboView),action("Join class quiz","Enter your teacher’s quiz code",()=>{const c=prompt("Enter your quiz code");if(c)quizIntro(c.trim().toUpperCase().replace(/[^A-Z0-9]/g,""))}))),
+    h("section",{class:"dash-panel"},h("h2",{},"Recent exam activity"),recent.length?h("div",{class:"dash-list"},recent.map(r=>h("div",{class:"sec"},h("b",{},r.subject||"Practice exam"),h("p",{class:"mut",style:"margin:3px 0 0"},(r.std||"")+" · "+r.score+"/"+r.total+" · "+pc(r)+"% · "+dt(r.created_at))))):h("p",{class:"mut"},"Your completed exams will appear here. Start with a short practice session to begin tracking your progress.")),
+    topics.length?h("section",{class:"dash-panel"},h("h2",{},"Topics to strengthen"),topics.slice(0,6).map(x=>bar(x.topic+" · "+x.subject,x.p+"%",x.p,sc(x.subject)))):"",
+    h("section",{class:"dash-panel"},h("h2",{},"Your next step"),h("p",{class:"mut"},"Consistency matters more than cramming. Try a 10-question practice session today, review every explanation, and return to the topics that challenge you.")),foot());
+}
+function metric(value,label){return h("div",{class:"metric"},h("strong",{},String(value)),h("span",{},label))}
+function action(title,desc,fn){let b;b=h("button",{class:"dash-action",onclick:()=>fn(b)},title,h("small",{},desc));return b}
+async function dash(){
+  view(h("h1",{},"Teacher dashboard"),h("p",{class:"mut"},"Loading your class overview…"));
+  const [a,b,c,d]=await Promise.all([SB.from("profiles").select("*").eq("role","student"),SB.from("results").select("*").order("created_at",{ascending:false}).limit(3000),SB.from("reports").select("*").eq("status","open").order("created_at",{ascending:false}).limit(50),SB.from("topic_results").select("*").order("created_at",{ascending:false}).limit(5000)]);
+  const reps=c.data||[],nmAll=Object.fromEntries((a.data||[]).map(p=>[p.id,p.full_name]));
+  let ps=a.data||[],rs=b.data||[];
+  if(DF!=="All")ps=ps.filter(p=>p.class===DF);
+  const ids=new Set(ps.map(p=>p.id));rs=rs.filter(r=>ids.has(r.user_id));
+  const nm=Object.fromEntries(ps.map(p=>[p.id,p.full_name])),tps=topicAgg((d.data||[]).filter(r=>ids.has(r.user_id)));
+  const rows=ps.map(p=>{const m=rs.filter(r=>r.user_id===p.id);return {p,n:m.length,avg:avg(m.map(pc))}}).sort((x,y)=>(x.n?0:1)-(y.n?0:1)||x.avg-y.avg);
+  const classAvg=rs.length?avg(rs.map(pc)):0,active=new Set(rs.map(r=>r.user_id)).size;
+  view(h("button",{class:"lnk",onclick:setup},"← Back to practice"),
+    h("section",{class:"dash-head"},h("div",{},h("div",{class:"dash-kicker"},"TEACHER CONTROL CENTRE"),h("h1",{},"Class performance"),h("p",{},"Monitor learner progress, identify gaps and support better outcomes."))),
+    h("div",{class:"teacher-filter"},["All","SS1","SS2","SS3"].map(c=>h("button",{class:"chip","aria-pressed":DF===c,onclick:()=>{DF=c;dash()}},c))),
+    h("div",{class:"dash-metrics"},metric(ps.length,"Students"),metric(rs.length,"Exams taken"),metric(classAvg+"%","Class average")),
+    h("section",{class:"dash-panel"},h("h2",{},"Learner engagement"),h("p",{class:"mut"},active+" of "+ps.length+" students have completed at least one exam in the available results.")),
+    h("section",{class:"dash-panel"},h("h2",{},"Students · support priorities"),h("p",{class:"mut"},"Students are ordered by lowest average first. Select a learner to view their detailed progress."),rows.length?h("div",{class:"dash-list"},rows.map(x=>h("button",{class:"opt",style:"justify-content:space-between;align-items:center",onclick:()=>progress(x.p.id,x.p.full_name,dash)},h("span",{style:"flex:1;min-width:0"},h("b",{},x.p.full_name||"Student"),h("small",{style:"display:block;color:var(--mut)"},(x.p.class||"Class not set")+" · "+x.n+" exams")),h("strong",{style:"flex:none;font-size:15px;white-space:nowrap"},x.n?x.avg+"%":"No results")))):h("p",{class:"mut"},"No students found for this class.")),
+    h("section",{class:"dash-panel"},h("h2",{},"Subject performance"),bySubj(rs).length?bySubj(rs).map(x=>bar(x.s+" · "+x.n+" exams",x.avg+"%",x.avg,sc(x.s))):h("p",{class:"mut"},"Subject results will appear after students complete exams.")),
+    h("section",{class:"dash-panel"},h("h2",{},"Topics needing attention"),tps.length?tps.slice(0,8).map(x=>bar(x.topic+" · "+x.subject+" · "+x.n+" answers",x.p+"%",x.p,sc(x.subject))):h("p",{class:"mut"},"No topic data yet. It appears once students finish exams on topic-tagged questions.")),
+    h("section",{class:"dash-panel"},h("h2",{},"Data and backups"),h("div",{class:"dash-actions"},[["results","Exam results"],["students","Student records"],["bank","Question bank"]].map(([k,l])=>action("Download "+l,"Export CSV file",b=>exportData(k,b)))),),
+    h("section",{class:"dash-panel"},h("h2",{},"Open question reports · "+reps.length),reps.length?reps.map(r=>h("div",{class:"sec",style:"margin-bottom:9px"},h("p",{style:"margin:0 0 4px;font-weight:700"},r.subject+", "+r.std+" ("+(r.source==="ai"?"AI Tutor":"Teacher")+")"),h("p",{style:"margin:0 0 4px"},r.question),h("p",{class:"mut",style:"margin:0 0 4px"},"Marked answer: "+"ABCD"[r.answer_idx]+". Note: "+r.note+" ("+(nmAll[r.user_id]||"Student")+")"),h("button",{class:"lnk",onclick:async()=>{await SB.from("reports").update({status:"resolved"}).eq("id",r.id);dash()}},"Mark resolved"))):h("p",{class:"mut"},"No open question reports.")),
+    h("section",{class:"dash-panel"},h("h2",{},"Recent activity"),rs.slice(0,8).length?rs.slice(0,8).map(r=>h("div",{class:"sec",style:"margin-bottom:8px"},h("b",{},nm[r.user_id]||"Student"),h("p",{class:"mut",style:"margin:2px 0 0"},r.subject+" · "+pc(r)+"% · "+dt(r.created_at)))):h("p",{class:"mut"},"No recent activity.")),foot());
+}
+
+async function boot(){
+  if(!SB){view(h("h1",{},"Dchosen Exam Practice"),h("div",{class:"err"},"This site is not connected to its database yet. Add the Supabase details in config.js."));return}
+  if(!window.__sp){window.__sp=1;view(h("div",{style:"min-height:80vh;display:grid;place-content:center;text-align:center"},h("img",{src:"logo.png",width:"150",height:"150",alt:"",style:"margin:0 auto;border-radius:28px"}),h("p",{class:"slogan"},"Learning with Purpose. Achieving with Excellence.")));await new Promise(r=>setTimeout(r,900))}
+  if(REC){newPwView();return}
+  let sess=null;try{const r=await SB.auth.getSession();sess=r.data.session}catch(e){}
+  let cached=null;try{cached=JSON.parse(localStorage.getItem("eh_me")||"null")}catch(e){}
+  if(!sess){if(!navigator.onLine&&cached){ME=cached;if(ME.class)cfg.cls=ME.class;setup();return}authView();return}
+  const u=sess.user;let p=null;
+  if(navigator.onLine){const r=await SB.from("profiles").select("*").eq("id",u.id).maybeSingle();p=r.data}
+  ME=p||(cached&&cached.id===u.id?cached:null)||{id:u.id,full_name:(u.user_metadata&&u.user_metadata.full_name)||"Student",class:(u.user_metadata&&u.user_metadata.class)||"",role:"student"};
+  try{localStorage.setItem("eh_me",JSON.stringify(ME))}catch(e){}
+  if(ME.class)cfg.cls=ME.class;
+  const qc=pendingQuiz();
+  if(qc)quizIntro(qc);else setup();
+  flushPending();
+}
+const csv=rows=>rows.map(r=>r.map(v=>{v=v==null?"":String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")).join("\n");
+function saveCsv(name,rows){const a=h("a",{href:URL.createObjectURL(new Blob(["\ufeff"+csv(rows)],{type:"text/csv"})),download:name});document.body.append(a);a.click();a.remove()}
+async function fetchAll(t,order){let out=[],f=0;for(;;){const {data,error}=await SB.from(t).select("*").order(order,{ascending:false}).range(f,f+999);if(error||!data)break;out=out.concat(data);if(data.length<1000)break;f+=1000}return out}
+const today=()=>new Date().toISOString().slice(0,10);
+async function exportData(kind,btn){
+  const old=btn.textContent;btn.textContent="Preparing…";
+  try{
+    if(kind==="bank"){const b=await fetchAll("bank","id");saveCsv("question-bank-"+today()+".csv",[["Subject","Class","Exam","Question","A","B","C","D","Answer","Explanation","Source","Topic","Image"],...b.map(r=>[r.subject,r.cls,r.std,r.q,...r.o,"ABCD"[r.a],r.e,r.ai?"AI Tutor":"Teacher",r.topic,r.image])])}
+    else{const ps=await fetchAll("profiles","created_at"),nm=Object.fromEntries(ps.map(p=>[p.id,p]));
+      if(kind==="students")saveCsv("students-"+today()+".csv",[["Name","Class","Role","Joined"],...ps.map(p=>[p.full_name,p.class,p.role,p.created_at])]);
+      else{const rs=await fetchAll("results","created_at");saveCsv("results-"+today()+".csv",[["Student","Class","Subject","Exam","Mode","Score","Total","Percent","Seconds","Date"],...rs.map(r=>{const p=nm[r.user_id]||{};return [p.full_name,p.class,r.subject,r.std,r.mode,r.score,r.total,pc(r),r.secs,r.created_at]})])}}
+  }catch(e){alert("Could not prepare the file. Try again.")}
+  btn.textContent=old;
+}
+let capTok="";
+function capBox(){
+  const k=window.CFG&&CFG.TURNSTILE_SITEKEY;if(!k)return "";
+  const d=h("div",{style:"margin:10px 0"});capTok="";
+  const go=()=>{try{window.turnstile.render(d,{sitekey:k,callback:t=>{capTok=t},"expired-callback":()=>{capTok=""}})}catch(e){}};
+  if(window.turnstile)setTimeout(go,50);else{const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";sc.async=true;sc.onload=()=>setTimeout(go,50);document.head.append(sc)}
+  return d;
+}
+async function loadSponsors(){
+  const el=document.getElementById("spons");if(!el||!SB)return;
+  const {data}=await SB.from("sponsors").select("*").eq("active",true).order("id",{ascending:false}).limit(12);
+  if(!data||!data.length)return;
+  el.replaceChildren(h("h2",{style:"text-align:center;color:var(--ink)"},"Proudly supported by"),
+    ...data.map(r=>{
+      const ok=/^https?:\/\//i.test(r.link||"");
+      const body=[r.logo?h("img",{src:r.logo,alt:"",height:"44",style:"max-width:120px;object-fit:contain",onerror:e=>{e.target.style.display="none"}}):"",h("div",{style:"text-align:left"},h("b",{},r.name),r.message?h("p",{class:"mut",style:"margin:2px 0 0;font-size:14px"},r.message):"")];
+      const st="display:flex;align-items:center;gap:12px;margin:8px 0;text-decoration:none;color:inherit";
+      return ok?h("a",{class:"sec",href:r.link,target:"_blank",rel:"noopener sponsored",style:st},...body):h("div",{class:"sec",style:st},...body);
+    }),
+    h("p",{class:"mut",style:"font-size:12px"},"Sponsors are independent and not endorsed by WAEC, NECO or JAMB."));
+}
+function supportView(){
+  const wa=t=>"https://wa.me/2348100344535?text="+encodeURIComponent(t);
+  const pk=(window.CFG&&Array.isArray(CFG.PACKAGES))?CFG.PACKAGES:[];
+  const pay=window.CFG&&/^https:\/\//.test(CFG.PAY_URL||"")?CFG.PAY_URL:"",bank=(window.CFG&&CFG.BANK_TEXT)||"";
+  view(h("button",{class:"lnk",onclick:()=>ME?setup():authView()},"Back"),
+    h("div",{class:"hero c"},h("img",{src:"logo.png",width:"90",height:"90",class:"big",alt:""}),h("h1",{},"Support Dchosen Exam Practice"),h("p",{class:"sub"},"Help more students prepare with purpose")),
+    h("div",{class:"card"},h("p",{style:"margin:0"},"Dchosen Exam Practice, from Dchosen Edu Solutions, offers WAEC, NECO and JAMB practice for students. Your support helps cover hosting, AI question costs and new questions.")),
+    pk.length?card(1,"Sponsor students",...pk.map(p=>h("div",{class:"sec",style:"margin-bottom:10px"},h("div",{class:"row",style:"justify-content:space-between"},h("b",{},p.name),h("b",{},p.price)),h("p",{class:"mut",style:"margin:2px 0 6px"},(p.students?p.students+" students, ":"")+p.period),h("ul",{style:"margin:0 0 10px;padding-left:20px"},(p.perks||[]).map(x=>h("li",{},x))),h("a",{class:"cta",href:wa("Hello, I would like the "+p.name+" sponsorship ("+(p.students?p.students+" students, ":"")+p.price+" "+p.period+") for Dchosen Exam Practice."),target:"_blank",rel:"noopener"},"Choose "+p.name)))):"",
+    card(2,"Something different?",h("p",{style:"margin:0 0 10px"},"Schools, churches and businesses can also agree a custom sponsorship with us."),h("a",{class:"cta",href:wa("Hello, I would like to discuss sponsoring Dchosen Exam Practice."),target:"_blank",rel:"noopener"},"Talk to us on WhatsApp")),
+    card(3,"Make a donation",pay?h("a",{class:"cta",href:pay,target:"_blank",rel:"noopener"},"Donate now"):"",bank?h("p",{style:"white-space:pre-wrap"},bank):"",!pay&&!bank?h("p",{class:"mut",style:"margin:0"},"Message us on WhatsApp or email for payment details."):""),
+    h("div",{class:"row",style:"justify-content:center;margin-top:12px"},h("a",{class:"cta",href:"mailto:dchosenmedia@gmail.com"},"Email us"),h("a",{class:"cta",href:"tel:+2348100344535"},"Call us")));
+}
+async function sponsorsAdmin(){
+  const inp=ph=>h("input",{placeholder:ph,style:FLD});
+  const name=inp("Sponsor name"),msg=inp("Short message (optional)"),link=inp("Website or WhatsApp link starting with https:// (optional)"),logo=inp("Logo image link or file path (optional)");
+  const note=h("p",{class:"mut"}),list=h("div");
+  const refresh=async()=>{
+    const {data}=await SB.from("sponsors").select("*").order("id",{ascending:false});
+    list.replaceChildren(...(data||[]).map(r=>h("div",{class:"sec",style:"margin-bottom:8px"},h("b",{},r.name),h("p",{class:"mut",style:"margin:4px 0"},(r.active?"Showing":"Hidden")+(r.message?": "+r.message:"")),
+      h("button",{class:"lnk",onclick:async()=>{await SB.from("sponsors").update({active:!r.active}).eq("id",r.id);refresh()}},r.active?"Hide":"Show"),
+      h("button",{class:"lnk",onclick:async()=>{if(confirm("Delete "+r.name+"?")){await SB.from("sponsors").delete().eq("id",r.id);refresh()}}},"Delete"))));
+  };
+  view(h("button",{class:"lnk",onclick:setup},"Back"),h("h1",{style:"font-size:26px"},"Sponsors"),
+    h("p",{class:"mut"},"Sponsors show on the home and login screens under Proudly supported by. Only add sponsors whose content is suitable for students."),
+    name,msg,link,logo,
+    h("button",{class:"go",onclick:async()=>{
+      if(!name.value.trim()){note.textContent="Enter the sponsor name.";return}
+      const {error}=await SB.from("sponsors").insert({name:name.value.trim(),message:msg.value.trim()||null,link:link.value.trim()||null,logo:logo.value.trim()||null});
+      if(error){note.textContent="Could not save. Make sure the sponsors table exists and you are the teacher.";return}
+      name.value=msg.value=link.value=logo.value="";note.textContent="Sponsor added.";refresh();
+    }},"Add sponsor"),note,list);
+  refresh();
+}
+async function showStreak(){
+  const el=document.getElementById("streak");if(!el||!ME||!navigator.onLine)return;
+  const {data}=await SB.from("results").select("created_at").eq("user_id",ME.id).order("created_at",{ascending:false}).limit(400);
+  const key=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+  const set=new Set((data||[]).map(r=>key(new Date(r.created_at))));
+  let d=new Date();const done=set.has(key(d));if(!done)d.setDate(d.getDate()-1);
+  let n=0;while(set.has(key(d))){n++;d.setDate(d.getDate()-1)}
+  el.textContent=n?("🔥 "+n+"-day streak"+(done?": done for today":": take an exam today to keep it")):"Take an exam today to start a streak";
+}
+function imgUrl(p){return /^https?:\/\//i.test(p)?p:SB.storage.from("question-images").getPublicUrl(p).data.publicUrl}
+function zoomImg(u){const o=h("div",{style:"position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:12px",onclick:()=>o.remove()},h("img",{src:u,alt:"Diagram",style:"max-width:100%;max-height:100%;background:#fff;border-radius:8px"}));document.body.append(o)}
+function imgEl(p){const u=imgUrl(p);return h("img",{src:u,alt:"Diagram for the question",loading:"lazy",style:"display:block;max-width:100%;max-height:320px;margin:8px auto;border-radius:10px;background:#fff;cursor:zoom-in",onclick:()=>zoomImg(u)})}
+function resizeImg(file,max){max=max||900;return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/im.width),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(new Error("fail")),"image/jpeg",.88)};im.onerror=()=>rej(new Error("bad image"));im.src=url})}
+async function attachImage(it,file){
+  const blob=await resizeImg(file),path="q"+it.id+"-"+Date.now()+".jpg";
+  const up=await SB.storage.from("question-images").upload(path,blob,{contentType:"image/jpeg"});
+  if(up.error)throw up.error;
+  const u=await SB.from("bank").update({image:path}).eq("id",it.id);
+  if(u.error)throw u.error;
+  if(it.image&&!/^https?:/i.test(it.image))SB.storage.from("question-images").remove([it.image]);
+}
+async function removeImage(it){
+  if(it.image&&!/^https?:/i.test(it.image))await SB.storage.from("question-images").remove([it.image]);
+  const u=await SB.from("bank").update({image:null}).eq("id",it.id);if(u.error)throw u.error;
+}
+async function prefetchImages(items){
+  if(!window.caches)return 0;let n=0;
+  try{const c=await caches.open("img-v1");
+    for(const it of items){if(!it.image)continue;const url=imgUrl(it.image);try{if(!(await c.match(url)))await c.put(url,await fetch(url,{mode:"no-cors"}));n++}catch(e){}}
+  }catch(e){}
+  return n;
+}
+function pendingQuiz(){let c=new URLSearchParams(location.search).get("quiz");try{if(c)sessionStorage.setItem("eh_quiz",c);else c=sessionStorage.getItem("eh_quiz")}catch(e){}return c?String(c).toUpperCase().replace(/[^A-Z0-9]/g,""):""}
+function clearQuiz(){try{sessionStorage.removeItem("eh_quiz")}catch(e){}if(location.search){try{history.replaceState(null,"",location.pathname)}catch(e){}}}
+const quizLink=code=>location.origin+location.pathname.replace(/index\.html$/,"")+"?quiz="+code;
+function randCode(){const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=new Uint8Array(8);crypto.getRandomValues(a);let o="";a.forEach(x=>{o+=c[x%c.length]});return o}
+function quizSave(){try{const o={};S.qs.forEach((q,k)=>{if(S.ans[k]!=null)o[q.id]=q.map[S.ans[k]]});localStorage.setItem("eh_qp_"+S.quiz.code,JSON.stringify(o))}catch(e){}}
+async function quizIntro(code){
+  closeCalc();S=null;
+  view(h("p",{class:"mut"},"Opening your quiz…"));
+  let r=null;try{r=await SB.rpc("quiz_info",{p_code:code})}catch(e){}
+  const d=r&&r.data,back=()=>{clearQuiz();setup()};
+  if(!d||r.error||d.status==="missing"){view(h("h1",{},"Quiz not found"),h("p",{class:"mut"},"Check the link or code, or ask your teacher."),h("button",{class:"go",onclick:back},"Back to home"));return}
+  if(d.status==="closed"){view(h("h1",{},d.title),h("p",{class:"mut"},"This quiz is closed."),h("button",{class:"go",onclick:back},"Back to home"));return}
+  if(d.status==="done"){view(h("h1",{},d.title),h("p",{},"You have already taken this quiz."),h("button",{class:"go",onclick:()=>quizResult(code)},"See my results"),h("button",{class:"lnk",onclick:back},"Back to home"));return}
+  view(h("div",{class:"hero c"},h("h1",{},d.title),h("p",{class:"sub"},"Class quiz")),
+    card(1,"Before you start",h("p",{style:"margin:0 0 6px"},d.count+" questions in "+d.minutes+" minutes."),h("p",{class:"mut",style:"margin:0"},"You get one attempt. The timer starts when you tap the button below, and the quiz submits by itself when time is up. "+(d.resume?"You already started this quiz, so your timer is still running.":""))),
+    h("button",{class:"go",onclick:()=>quizStart(code)},d.resume?"Continue quiz":"Start quiz"),
+    h("button",{class:"lnk",onclick:back},"Not now"));
+}
+async function quizStart(code){
+  view(h("p",{class:"mut"},"Starting…"));
+  let r=null;try{r=await SB.rpc("quiz_start",{p_code:code})}catch(e){}
+  const d=r&&r.data;
+  if(!d||r.error||d.status!=="ok"){view(h("h1",{},"Could not start"),h("p",{class:"mut"},"Check your internet and try again."),h("button",{class:"go",onclick:()=>quizIntro(code)},"Try again"));return}
+  let saved={};try{saved=JSON.parse(localStorage.getItem("eh_qp_"+code)||"{}")}catch(e){}
+  const qs=shuffle(d.questions.map(x=>{const idx=shuffle(x.o.map((_,i)=>i));return {id:x.id,q:x.q,o:idx.map(i=>x.o[i]),map:idx,image:x.image||"",a:-1,subj:d.title}}));
+  S={qs,ans:qs.map(q=>{const o=saved[q.id];if(o==null)return null;const j=q.map.indexOf(o);return j<0?null:j}),flag:qs.map(()=>false),i:0,m:{n:qs.length,min:d.minutes},start:Date.now(),end:Date.now()+d.remaining*1000,quiz:{code,title:d.title}};
+  clearInterval(tick);
+  tick=setInterval(()=>{const t=Math.max(0,Math.round((S.end-Date.now())/1000));const el=document.getElementById("tm");if(el){el.textContent=fmt(t);el.className="timer"+(t<60?" crit":t<300?" warn":"")}if(t<=0)finish()},500);
+  exam();
+}
+async function quizSubmit(){
+  if(!S||!S.quiz||S.sending)return;
+  clearInterval(tick);closeCalc();S.sending=true;
+  const ans={};S.qs.forEach((q,k)=>{if(S.ans[k]!=null)ans[q.id]=q.map[S.ans[k]]});
+  view(h("h1",{},"Submitting…"),h("p",{class:"mut"},"Please wait."));
+  let r=null;try{r=await SB.rpc("quiz_submit",{p_code:S.quiz.code,p_answers:ans})}catch(e){}
+  if(!r||r.error||!r.data||r.data.status!=="ok"){
+    S.sending=false;
+    view(h("h1",{},"Could not submit"),h("p",{class:"mut"},"No connection. Your answers are safe on this phone. Reconnect and tap the button."),h("button",{class:"go",onclick:quizSubmit},"Submit again"));
+    return;
+  }
+  quizDone(r.data,S.quiz.code);
+}
+async function quizResult(code){
+  view(h("p",{class:"mut"},"Loading your results…"));
+  let r=null;try{r=await SB.rpc("quiz_submit",{p_code:code,p_answers:{}})}catch(e){}
+  if(!r||r.error||!r.data||r.data.status!=="ok"){view(h("h1",{},"Could not load"),h("button",{class:"go",onclick:()=>{clearQuiz();setup()}},"Back to home"));return}
+  S=null;quizDone(r.data,code);
+}
+function quizDone(d,code){
+  try{if(S&&S.quiz)localStorage.removeItem("eh_qp_"+S.quiz.code)}catch(e){}
+  clearQuiz();clearInterval(tick);closeCalc();
+  if(app.style.setProperty)app.style.setProperty("--sc","var(--gold)");
+  const pct=d.total?Math.round(d.score/d.total*100):0,L="ABCD";let only=false;
+  const msg=pct>=70?"Excellent work.":pct>=50?"Good effort. Review the ones you missed.":"Keep practising. Read each explanation below.";
+  const list=h("div");
+  const draw=()=>list.replaceChildren(...d.review.map((r,k)=>({r,k})).filter(({r})=>{const ch=r.chosen==null?null:Number(r.chosen);return !only||ch!==r.a}).map(({r,k})=>{
+    const ch=r.chosen==null?null:Number(r.chosen),ok=ch===r.a;
+    return h("div",{class:"q"},h("p",{class:"mut"},"Question "+(k+1)+(ok?": correct":ch==null?": not answered":": wrong")),h("p",{class:"stem"},...rich(r.q)),r.image?imgEl(r.image):"",
+      h("div",{class:"opt ok"},h("b",{},L[r.a]),h("span",{},...rich(r.o[r.a]))),
+      !ok&&ch!=null?h("div",{class:"opt bad"},h("b",{},L[ch]),h("span",{},...rich(r.o[ch]))):"",
+      r.e?h("div",{class:"exp"},...rich(r.e)):"")}));
+  draw();
+  const share=()=>window.open("https://wa.me/?text="+encodeURIComponent("I scored "+d.score+"/"+d.total+" ("+pct+"%) in "+d.title+" on Dchosen Exam Practice."),"_blank");
+  view(h("h1",{},"Quiz complete"),h("p",{class:"mut"},d.title),h("div",{class:"ring",style:"--p:"+pct+"%"},h("div",{},pct+"%")),
+    h("p",{style:"text-align:center;font-size:20px;margin:4px 0"},d.score+" out of "+d.total+". "+msg),
+    h("button",{class:"go",style:"margin:0 0 12px",onclick:share},"Share my score on WhatsApp"),
+    d.hidden?"":h("button",{class:"chip","aria-pressed":"false",onclick:e=>{only=!only;e.target.setAttribute("aria-pressed",only);draw()}},"Show only questions I missed"),
+    d.hidden?h("div",{class:"card"},h("p",{style:"margin:0 0 8px"},"Your teacher will release the correct answers after the quiz closes."),h("button",{class:"chip",onclick:()=>quizResult(code)},"Check again")):"",
+    d.hidden?"":list,h("button",{class:"lnk",onclick:()=>{S=null;setup()}},"Back to home"));
+  window.scrollTo(0,0);
+}
+function copyLink(x,note){const l=quizLink(x.code);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(()=>{note.textContent="Link copied: "+l}).catch(()=>prompt("Copy this link",l))}else prompt("Copy this link",l)}
+function shareQuiz(x){const t="Class quiz: "+x.title+" ("+x.minutes+" minutes). Open it here: "+quizLink(x.code);window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
+async function quizzesView(){
+  view(h("button",{class:"lnk",onclick:setup},"Back"),h("h1",{style:"font-size:26px"},"Class quizzes"),h("p",{class:"mut"},"Loading…"));
+  const [a,b]=await Promise.all([SB.from("quizzes").select("*").order("created_at",{ascending:false}),SB.from("quiz_attempts").select("quiz_id,submitted_at")]);
+  const qz=a.data||[],at=b.data||[],note=h("p",{class:"mut"});
+  view(h("button",{class:"lnk",onclick:setup},"Back"),h("h1",{style:"font-size:26px"},"Class quizzes"),
+    h("p",{class:"mut"},"Private quizzes with their own questions. Only people who have the link can open one."),
+    h("button",{class:"go",onclick:()=>newQuizView()},"New quiz"),note,
+    qz.length?qz.map(x=>{const mine=at.filter(y=>y.quiz_id===x.id),dn=mine.filter(y=>y.submitted_at).length;
+      return h("div",{class:"sec",style:"margin:10px 0"},h("b",{},x.title),
+        h("p",{class:"mut",style:"margin:2px 0 8px"},(x.cls||"All classes")+", "+x.minutes+" min, code "+x.code+(x.open?"":", closed")+(x.reveal==="after_close"?", answers after close":"")+". "+dn+" finished"+(mine.length-dn?", "+(mine.length-dn)+" in progress":"")+"."),
+        h("div",{class:"row"},h("button",{class:"chip",onclick:()=>quizResultsView(x)},"Results"),h("button",{class:"chip",onclick:()=>copyLink(x,note)},"Copy link"),h("button",{class:"chip",onclick:()=>shareQuiz(x)},"WhatsApp"),
+          h("button",{class:"chip",onclick:async()=>{await SB.from("quizzes").update({open:!x.open}).eq("id",x.id);quizzesView()}},x.open?"Close":"Reopen"),
+          h("button",{class:"chip",style:"color:var(--red)",onclick:async()=>{if(confirm("Delete this quiz and all its results?")){await SB.from("quizzes").delete().eq("id",x.id);quizzesView()}}},"Delete")))}):h("p",{class:"mut"},"No quizzes yet."));
+}
+function newQuizView(msg){
+  const inp=ph=>h("input",{placeholder:ph,style:FLD});
+  const title=inp("Quiz title, for example SS2 Biology: Genetics test");
+  const cls=h("select",{style:FLD},["SS1","SS2","SS3","All classes"].map(c=>h("option",{value:c},c)));
+  const mins=h("input",{type:"number",min:"1",max:"240",value:"20",style:FLD,"aria-label":"Minutes"});
+  const rv=h("select",{style:FLD},h("option",{value:"after_finish"},"Right after each student finishes"),h("option",{value:"after_close"},"Only after I close the quiz"));
+  const ta=h("textarea",{rows:"12",style:"width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)",placeholder:"Q: ...\nA) ...\nB) ...\nC) ...\nD) ...\nAnswer: B\nExplain: ..."});
+  const syms=h("div",{class:"row",style:"margin:8px 0"},["_","^","₂","₃","²","³","⁺","⁻","→","⇌","°","Δ","×","÷","√","π","≥","≤","≈","µ","α","β"].map(c=>h("button",{type:"button",class:"chip",style:"padding:6px 12px;min-height:40px",onclick:()=>{const p=ta.selectionStart==null?ta.value.length:ta.selectionStart,e=ta.selectionEnd==null?p:ta.selectionEnd;ta.setRangeText(c,p,e,"end");ta.focus()}},c)));
+  const note=h("p",{class:"mut",style:"color:var(--red)"},msg||"");
+  view(h("button",{class:"lnk",onclick:quizzesView},"Back"),h("h1",{style:"font-size:26px"},"New quiz"),
+    h("h2",{},"Title"),title,h("h2",{},"Class"),cls,h("h2",{},"Time limit in minutes"),mins,h("h2",{},"Show correct answers to students"),rv,h("p",{class:"mut",style:"margin:6px 0 0;font-size:14px"},"Choose the second option if students sit the quiz at different times. Otherwise an early finisher could share the answers."),
+    h("h2",{},"Questions"),syms,ta,
+    h("p",{class:"mut",style:"margin-top:8px"},"Use the same format as the question bank: a blank line between questions, four options A to D, and an Answer line. Explain is optional, and a line Image: link adds a picture. These questions stay inside this quiz only."),
+    h("button",{class:"go",onclick:async()=>{
+      const t=title.value.trim(),m=Math.max(1,Math.min(240,parseInt(mins.value,10)||20)),{out,bad}=parseQs(ta.value);
+      if(!t){note.textContent="Enter a title.";return}
+      if(!out.length){note.textContent="No valid questions found. Check the format.";return}
+      note.style.color="var(--mut)";note.textContent="Creating the quiz…";
+      let qz=null;
+      for(let n=0;n<3&&!qz;n++){const r=await SB.from("quizzes").insert({code:randCode(),title:t,cls:cls.value==="All classes"?null:cls.value,minutes:m,reveal:rv.value,created_by:ME.id}).select().single();if(!r.error&&r.data)qz=r.data}
+      if(!qz){note.style.color="var(--red)";note.textContent="Could not create the quiz. Check that the quiz tables are set up and that you are the teacher.";return}
+      const rows=out.map((x,i)=>({quiz_id:qz.id,pos:i,q:x.q,o:x.o,a:x.a,e:x.e||null,image:x.image||null}));
+      for(let i=0;i<rows.length;i+=100){const r=await SB.from("quiz_questions").insert(rows.slice(i,i+100));if(r.error){await SB.from("quizzes").delete().eq("id",qz.id);note.style.color="var(--red)";note.textContent="Could not save the questions. Try again.";return}}
+      quizCreated(qz,out.length,bad);
+    }},"Create quiz"),note);
+}
+function quizCreated(qz,n,bad){
+  const note=h("p",{class:"mut"});
+  view(h("h1",{style:"font-size:26px"},"Quiz ready"),
+    h("div",{class:"card"},h("b",{},qz.title),h("p",{class:"mut",style:"margin:4px 0 8px"},n+" questions, "+qz.minutes+" minutes"+(bad&&bad.length?". Could not read question "+bad.join(", "):"")+"."),h("p",{style:"word-break:break-all"},quizLink(qz.code))),
+    h("div",{class:"row"},h("button",{class:"chip",onclick:()=>copyLink(qz,note)},"Copy link"),h("button",{class:"chip",onclick:()=>shareQuiz(qz)},"Send on WhatsApp")),note,
+    h("button",{class:"go",style:"margin-top:12px",onclick:quizzesView},"Done"));
+}
+async function quizResultsView(qz){
+  view(h("button",{class:"lnk",onclick:quizzesView},"Back"),h("h1",{style:"font-size:26px"},qz.title),h("p",{class:"mut"},"Loading results…"));
+  const [a,p,qq]=await Promise.all([SB.from("quiz_attempts").select("*").eq("quiz_id",qz.id),SB.from("profiles").select("*"),SB.from("quiz_questions").select("*").eq("quiz_id",qz.id).order("pos")]);
+  const at=a.data||[],nm=Object.fromEntries((p.data||[]).map(x=>[x.id,x])),qs=qq.data||[],done=at.filter(x=>x.submitted_at);
+  const pcn=x=>x.total?Math.round(x.score/x.total*100):0;
+  const dur=x=>{const s=Math.max(0,Math.round((new Date(x.submitted_at)-new Date(x.started_at))/1000));return Math.floor(s/60)+" min "+String(s%60).padStart(2,"0")+" s"};
+  const sorted=[...done].sort((x,y)=>pcn(y)-pcn(x));
+  const hard=qs.map((q,i)=>{const c=done.filter(x=>x.answers&&x.answers[q.id]===q.a).length;return {i,q:q.q,c,n:done.length}}).filter(x=>x.n>0).sort((x,y)=>x.c/x.n-y.c/y.n).slice(0,5);
+  const note=h("p",{class:"mut"});
+  view(h("button",{class:"lnk",onclick:quizzesView},"Back"),h("h1",{style:"font-size:26px"},qz.title),
+    h("p",{class:"mut"},(qz.cls||"All classes")+", "+qz.minutes+" minutes, "+qs.length+" questions"),
+    h("div",{class:"row"},stat(done.length,"finished"),stat(at.length-done.length,"in progress"),stat(done.length?Math.round(done.reduce((t,x)=>t+pcn(x),0)/done.length)+"%":"-","average")),
+    h("div",{class:"row",style:"margin-top:10px"},h("button",{class:"chip",onclick:()=>copyLink(qz,note)},"Copy link"),h("button",{class:"chip",onclick:()=>shareQuiz(qz)},"WhatsApp"),
+      h("button",{class:"chip",onclick:()=>saveCsv("quiz-"+qz.code+"-"+today()+".csv",[["Student","Class","Score","Total","Percent","Time taken","Submitted","Late"],...sorted.map(x=>{const pr=nm[x.user_id]||{};return [pr.full_name,pr.class,x.score,x.total,pcn(x),dur(x),x.submitted_at,x.late?"yes":"no"]})])},"Download CSV")),note,
+    h("h2",{},"Results, highest first"),
+    sorted.length?sorted.map(x=>{const pr=nm[x.user_id]||{};return h("div",{class:"sec",style:"margin-bottom:8px"},h("div",{class:"row",style:"justify-content:space-between"},h("b",{},(pr.full_name||"Student")+(pr.class?" ("+pr.class+")":"")),h("b",{},x.score+"/"+x.total+", "+pcn(x)+"%")),
+      h("p",{class:"mut",style:"margin:4px 0 0"},dur(x)+(x.late?", submitted late":"")),
+      h("button",{class:"lnk",style:"padding:4px 0",onclick:async()=>{if(confirm("Delete this result so the student can take the quiz again?")){await SB.from("quiz_attempts").delete().eq("id",x.id);quizResultsView(qz)}}},"Allow retake"))}):h("p",{class:"mut"},"Nobody has finished this quiz yet."),
+    at.length-done.length?h("div",{},h("h2",{},"Started, not finished"),at.filter(x=>!x.submitted_at).map(x=>{const pr=nm[x.user_id]||{};return h("div",{class:"sec",style:"margin-bottom:8px"},h("span",{},(pr.full_name||"Student")+(pr.class?" ("+pr.class+")":"")))})):"",
+    hard.length?h("div",{},h("h2",{},"Hardest questions"),hard.map(x=>h("div",{class:"sec",style:"margin-bottom:8px"},h("p",{style:"margin:0 0 4px"},"Q"+(x.i+1)+": "+x.q.slice(0,120)),h("p",{class:"mut",style:"margin:0"},x.c+" of "+x.n+" got it right")))):"");
+}
+async function saveTopics(rows){
+  if(!SB||!ME||!rows.length)return;
+  const recs=rows.map(r=>({...r,user_id:ME.id}));let ok=false;
+  if(navigator.onLine){try{const {error}=await SB.from("topic_results").insert(recs);ok=!error}catch(e){}}
+  if(!ok){try{const q=JSON.parse(localStorage.getItem("eh_pending_t")||"[]");q.push(...recs.map(r=>({...r,created_at:new Date().toISOString()})));localStorage.setItem("eh_pending_t",JSON.stringify(q))}catch(e){}}
+}
+async function flushTopics(){
+  let q=[];try{q=JSON.parse(localStorage.getItem("eh_pending_t")||"[]")}catch(e){}
+  const mine=q.filter(x=>x.user_id===ME.id),rest=q.filter(x=>x.user_id!==ME.id);
+  if(!mine.length)return;
+  const {error}=await SB.from("topic_results").insert(mine);
+  if(!error){try{localStorage.setItem("eh_pending_t",JSON.stringify(rest))}catch(e){}}
+}
+function topicAgg(rows){const m={};rows.forEach(r=>{const k=r.subject+"|"+r.topic;(m[k]=m[k]||{subject:r.subject,topic:r.topic,c:0,n:0});m[k].c+=r.correct;m[k].n+=r.total});return Object.values(m).filter(x=>x.n>=3).map(x=>({...x,p:Math.round(x.c/x.n*100)})).sort((a,b)=>a.p-b.p)}
+function practiceTopic(subject,topic,mode){
+  if(!cfgPrev)cfgPrev={subj:cfg.subj,std:cfg.std,cls:cfg.cls,mode:cfg.mode,src:cfg.src,topic:cfg.topic};
+  Object.assign(cfg,{subj:subject,topic,src:"bank",mode:mode||"p10",cls:"SS1–SS3",std:"Topic"});start();
+}
+const TV={subj:"Biology",mode:"p10"};
+async function topicsView(){
+  const subs=Object.values(SUBJ).flat();
+  const list=h("div"),note=h("p",{class:"mut",style:"margin:0 0 8px"},"Loading topics…");
+  view(h("button",{class:"lnk",onclick:setup},"Back"),
+    h("div",{class:"hero"},h("h1",{},"Exam by topic"),h("p",{class:"sub"},"Choose a subject, then a topic, and practise only that topic.")),
+    card(1,"Choose subject",h("div",{class:"row"},subs.map(x=>h("button",{class:"chip subj","aria-pressed":TV.subj===x,style:"--c:"+sc(x),onclick:()=>{TV.subj=x;topicsView()}},h("span",{class:"dot"}),x)))),
+    card(2,"Choose how to practise",h("div",{class:"row"},[["p10","Practice, 10 questions"],["m20","Timed, 20 questions"]].map(([k,l])=>h("button",{class:"chip","aria-pressed":TV.mode===k,onclick:()=>{TV.mode=k;topicsView()}},l)))),
+    card(3,"Choose topic",note,list));
+  const items=await loadBank(TV.subj);
+  const cnt={};items.forEach(q=>{if(q.topic)cnt[q.topic]=(cnt[q.topic]||0)+1});
+  const tl=TOPICS[TV.subj]||[];
+  note.textContent=tl.length?"Tap a topic to start.":"No topics for this subject yet.";
+  list.replaceChildren(...tl.map(t=>{const n=cnt[t]||0;return h("button",{class:"opt",style:"justify-content:space-between;border-left:6px solid "+sc(TV.subj)+(n?"":";opacity:.5"),disabled:!n,onclick:()=>practiceTopic(TV.subj,t,TV.mode)},h("span",{style:"flex:1;min-width:0"},t),h("strong",{style:"flex:none;font-size:14px;white-space:nowrap"},n?n+" questions":"No questions yet"))}));
+}
+async function report(q){
+  const note=prompt("What is wrong with this question? (wrong answer, unclear, not in the syllabus)");
+  if(!note||!note.trim())return;
+  try{const {error}=await SB.from("reports").insert({user_id:ME.id,subject:(S&&S.quiz?S.quiz.title:cfg.subj),std:(S&&S.quiz?"Class quiz":cfg.std),question:q.q,options:q.o,answer_idx:q.a,source:q.ai?"ai":"teacher",note:note.trim().slice(0,500)});alert(error?"Could not send the report. Try again later.":"Thank you. Your teacher will check this question.")}catch(e){alert("Could not send the report.")}
+}
+function newPwView(msg=""){
+  const pwb=pwBox("New password (6 or more characters)","new-password"),pw=pwb.input,m=h("p",{class:"mut",style:"color:var(--red)"},msg);
+  view(h("div",{class:"hero c"},h("img",{src:"logo.png",width:"100",height:"100",class:"big",alt:""}),h("h1",{},"Choose a new password")),pwb,m,
+    h("button",{class:"go",onclick:async()=>{
+      if(pw.value.length<6){m.textContent="Use 6 or more characters.";return}
+      const {error}=await SB.auth.updateUser({password:pw.value});
+      if(error){m.textContent=error.message;return}
+      REC=false;history.replaceState(null,"",location.pathname);boot();
+    }},"Save new password"));
+}
+function legal(){
+  const P=[["Who we are","Dchosen Exam Practice is a practice platform for WAEC, NECO and JAMB style exams, owned by Dchosen Edu Solutions and created by Dchosen Digital Media Concept. Contact: dchosenmedia@gmail.com."],
+  ["Information we keep","Your name, class, Gmail address, exam scores, time taken, and any problem reports you send."],
+  ["Why we keep it","To let you log in, show your progress to you and your teacher, and improve the questions."],
+  ["Who can see it","You and your teacher or the platform administrator. We do not sell your information. Data is stored with trusted hosting providers (Supabase and Cloudflare)."],
+  ["AI questions","When AI Tutor questions are used, only the subject, class and exam type are sent to an AI service. Your name and email are never sent."],
+  ["Students under 18","Please use this platform with the knowledge of a parent, guardian or your school."],
+  ["Your choices","To see, correct or delete your information, email dchosenmedia@gmail.com."],
+  ["Terms of use","This platform is for practice only. Questions, especially AI Tutor questions, may contain mistakes, so check important answers with your teacher or textbooks. We do not promise any exam result. Do not share your account or misuse the platform. This platform is independent and is not affiliated with WAEC, NECO or JAMB. These terms may be updated from time to time."]];
+  view(h("button",{class:"lnk",onclick:()=>ME?setup():authView()},"Back"),h("h1",{style:"font-size:26px"},"Privacy Policy and Terms"),
+    P.map(([t,x])=>h("div",{},h("h2",{style:"color:var(--ink)"},t),h("p",{},x))));
+}
+let cfgPrev=null;
+const COMBO={subs:["Mathematics","Physics","Chemistry"],len:"full"};
+const COMBO_POOL=["Mathematics","Physics","Chemistry","Biology"];
+const COMBO_LEN={full:{n:[60,40,40,40],min:120,label:"Full UTME: 180 questions, 2 hours"},short:{n:[15,10,10,10],min:30,label:"Short: 45 questions, 30 minutes"}};
+function comboView(){
+  view(h("button",{class:"lnk",onclick:setup},"Back"),
+    h("div",{class:"hero"},h("h1",{},"JAMB combination"),h("p",{class:"sub"},"English plus three subjects in one timed session, like the real UTME.")),
+    card(1,"Pick your three subjects",h("p",{class:"mut",style:"margin:0 0 8px"},"English Language is always included."),
+      h("div",{class:"row"},COMBO_POOL.map(x=>h("button",{class:"chip subj","aria-pressed":COMBO.subs.includes(x),style:"--c:"+sc(x),onclick:()=>{
+        if(COMBO.subs.includes(x))COMBO.subs=COMBO.subs.filter(y=>y!==x);else COMBO.subs=[...COMBO.subs.slice(-2),x];comboView()}},h("span",{class:"dot"}),x)))),
+    card(2,"Choose the length",h("div",{class:"row"},Object.entries(COMBO_LEN).map(([k,v])=>h("button",{class:"chip","aria-pressed":COMBO.len===k,onclick:()=>{COMBO.len=k;comboView()}},v.label))),
+      h("p",{class:"mut",style:"margin:10px 0 0"},"The full exam matches the real UTME. Use the subject tabs to move between subjects, and the timer covers everything.")),
+    h("button",{class:"go",onclick:comboStart},"Start combination"),
+    COMBO.subs.length!==3?h("p",{class:"mut"},"Pick exactly three subjects to start."):"");
+}
+async function comboStart(){
+  if(COMBO.subs.length!==3){alert("Pick exactly three subjects.");return}
+  cancelled=false;
+  if(!cfgPrev)cfgPrev={subj:cfg.subj,std:cfg.std,cls:cfg.cls,mode:cfg.mode,src:cfg.src};
+  const L=COMBO_LEN[COMBO.len],names=["English Language",...COMBO.subs];
+  const txt=h("p",{class:"mut"},"Preparing your questions…"),bar=h("i");
+  view(h("h1",{},"JAMB combination"),h("p",{class:"mut"},names.join(", ")),h("div",{class:"prog"},bar),txt,h("button",{class:"lnk",onclick:()=>{cancelled=true;comboView()}},"Cancel"));
+  try{
+    const qs=[],groups=[];
+    for(let g=0;g<4;g++){
+      txt.textContent="Loading "+names[g]+"…";
+      const pool=shuffle([...(await loadBank(names[g]))]);
+      if(!pool.length)throw {code:"nobank",subj:names[g]};
+      const take=pool.slice(0,L.n[g]).map(b=>({...prep(b),subj:names[g]}));
+      groups.push({name:names[g],start:qs.length,n:take.length});qs.push(...take);bar.style.width=((g+1)/4*100)+"%";
+    }
+    if(cancelled)return;
+    Object.assign(cfg,{subj:"JAMB Combination",std:"JAMB",cls:"SS1–SS3",mode:"combo"});
+    S={qs,ans:qs.map(()=>null),flag:qs.map(()=>false),i:0,m:{n:qs.length,min:L.min},start:Date.now(),end:Date.now()+L.min*60000,groups};
+    tick=setInterval(()=>{const t=Math.max(0,Math.round((S.end-Date.now())/1000));const el=document.getElementById("tm");if(el){el.textContent=fmt(t);el.className="timer"+(t<60?" crit":t<300?" warn":"")}if(t<=0)finish()},500);
+    exam();
+  }catch(e){
+    view(h("h1",{},"Could not start"),h("div",{class:"err"},e&&e.code==="nobank"?"There are no teacher questions for "+e.subj+" yet. Pick other subjects.":"Could not load the questions. Check your connection and try again."),h("button",{class:"go",onclick:comboView},"Back"));
+  }
+}
+const CALC_SUBJ=["Mathematics","Physics","Chemistry"];
+let calcEx="",calcAns="0",calcDeg=true,calcFresh=false;
+function calcEval(src){
+  let t=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/√/g,"sqrt").replace(/π/g,"pi");
+  const open=(t.match(/\(/g)||[]).length-(t.match(/\)/g)||[]).length;t+=")".repeat(Math.max(0,open));
+  const re=/\s*(\d+\.?\d*|\.\d+|[a-z]+|[+\-*\/^()%])/gy,tk=[];let pos=0,m;
+  while(pos<t.length){re.lastIndex=pos;m=re.exec(t);if(!m){if(/^\s*$/.test(t.slice(pos)))break;throw 0}tk.push(m[1]);pos=re.lastIndex}
+  let i=0;const peek=()=>tk[i],next=()=>tk[i++],rad=x=>calcDeg?x*Math.PI/180:x;
+  const FN={sqrt:Math.sqrt,log:Math.log10,ln:Math.log,sin:x=>Math.sin(rad(x)),cos:x=>Math.cos(rad(x)),tan:x=>Math.tan(rad(x))};
+  const CN={pi:Math.PI,e:Math.E,ans:parseFloat(calcAns)||0};
+  const expr=()=>{let v=term();while(peek()==="+"||peek()==="-"){const o=next(),r=term();v=o==="+"?v+r:v-r}return v};
+  const term=()=>{let v=un();for(;;){const k=peek();if(k==="*"||k==="/"){next();const r=un();v=k==="*"?v*r:v/r}else if(k&&(k==="("||/^[a-z0-9.]/.test(k))){v=v*un()}else break}return v};
+  const un=()=>{const k=peek();if(k==="-"){next();return -un()}if(k==="+"){next();return un()}return pw()};
+  const pw=()=>{const b=post();if(peek()==="^"){next();return Math.pow(b,un())}return b};
+  const post=()=>{let v=prim();while(peek()==="%"){next();v=v/100}return v};
+  const prim=()=>{const k=next();if(k===undefined)throw 0;
+    if(k==="("){const v=expr();if(next()!==")")throw 0;return v}
+    if(/^[0-9.]/.test(k)){const n=parseFloat(k);if(isNaN(n))throw 0;return n}
+    if(k in FN){if(next()!=="(")throw 0;const v=expr();if(next()!==")")throw 0;return FN[k](v)}
+    if(k in CN)return CN[k];throw 0};
+  const v=expr();if(i<tk.length)throw 0;return v;
+}
+const calcFmt=n=>{if(!isFinite(n))throw 0;return String(parseFloat(n.toPrecision(10)))};
+function closeCalc(){const c=document.getElementById("calc");if(c)c.remove();document.body.style.paddingBottom=""}
+function toggleCalc(){
+  if(document.getElementById("calc")){closeCalc();return}
+  const disp=h("input",{readonly:"",value:calcEx,"aria-label":"Calculator display",style:"width:100%;font:700 24px 'Inter',sans-serif;text-align:right;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)"});
+  const res=h("div",{class:"mut",style:"text-align:right;min-height:22px;margin:2px 4px"},"");
+  const degBtn=h("button",{class:"chip",style:"min-height:42px;padding:0;font-weight:700",onclick:()=>{calcDeg=!calcDeg;degBtn.textContent=calcDeg?"Deg":"Rad"}},calcDeg?"Deg":"Rad");
+  const K=[["sin","sin(","f"],["cos","cos(","f"],["tan","tan(","f"],null,["DEL"],
+    ["log","log(","f"],["ln","ln(","f"],["√","√(","f"],["^","^","o"],["AC"],
+    ["7","7","n"],["8","8","n"],["9","9","n"],["(","(","f"],[")",")","o"],
+    ["4","4","n"],["5","5","n"],["6","6","n"],["×","×","o"],["÷","÷","o"],
+    ["1","1","n"],["2","2","n"],["3","3","n"],["+","+","o"],["−","-","o"],
+    ["0","0","n"],[".",".","n"],["π","π","n"],["e","e","n"],["="]];
+  const press=k=>{
+    const l=k[0],v=k[1],ty=k[2];res.textContent="";
+    if(l==="AC"){calcEx="";calcFresh=false}
+    else if(l==="DEL"){calcEx=calcEx.replace(/(sin\(|cos\(|tan\(|log\(|ln\(|√\(|[\s\S])$/,"")}
+    else if(l==="="){try{const r=calcFmt(calcEval(calcEx));calcAns=r;calcEx=r;calcFresh=true}catch(e){res.textContent="Error"}}
+    else{if(calcFresh&&ty!=="o")calcEx="";calcFresh=false;calcEx+=v}
+    disp.value=calcEx;disp.scrollLeft=disp.scrollWidth;
+  };
+  const keys=K.map(k=>{
+    if(!k)return degBtn;
+    const b=h("button",{class:"chip",style:"min-height:42px;padding:0;font-weight:700;font-size:17px"+(k[0]==="="?";background:var(--gold);border-color:var(--gold);color:#1a1200":k[0]==="AC"||k[0]==="DEL"?";color:var(--red)":""),onclick:()=>press(k)},k[0]);
+    return b;
+  });
+  const box=h("div",{id:"calc",style:"position:fixed;left:0;right:0;bottom:0;z-index:25;max-width:640px;margin:0 auto;background:var(--card);border-top:3px solid var(--g);padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.25)"},
+    h("div",{class:"row",style:"justify-content:space-between;align-items:center;margin-bottom:6px"},h("b",{},"Calculator"),h("button",{class:"lnk",style:"padding:4px 8px",onclick:closeCalc},"Close")),
+    disp,res,h("div",{style:"display:grid;grid-template-columns:repeat(5,1fr);gap:6px"},keys));
+  document.body.append(box);document.body.style.paddingBottom="400px";
+}
+async function downloadAll(){
+  const el=document.getElementById("offmsg");
+  if(!navigator.onLine){el.textContent="Connect to the internet first, then try again.";return}
+  el.textContent="Saving…";let n=0;
+  let ims=0;
+  for(const x of Object.values(SUBJ).flat()){const it=await loadBank(x,true);n+=it.length;ims+=await prefetchImages(it)}
+  el.textContent=n+" questions"+(ims?" and "+ims+" pictures":"")+" saved on this phone. Teacher questions now work without internet.";
+}
+const netBar=h("div",{id:"net",style:"display:none"},"Offline: your saved questions still work. Results upload when you are back online.");
+document.body.append(netBar);
+const netUpd=()=>{netBar.style.display=navigator.onLine?"none":"block";if(navigator.onLine)flushPending()};
+addEventListener("online",netUpd);addEventListener("offline",netUpd);netUpd();
+boot();
+</script></body></html>
