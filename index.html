@@ -462,7 +462,7 @@ function toggleTheme(){const n=themeNow()==="dark"?"light":"dark";document.docum
 async function signOut(){try{localStorage.removeItem("eh_me")}catch(e){}await SB.auth.signOut();ME=null;authView()}
 function brand(){
   const nav=[h("button",{class:"pill",onclick:studentDash},"My dashboard")];
-  if(ME&&ME.role==="teacher"){nav.push(h("button",{class:"pill",onclick:dash},"Dashboard"));nav.push(h("button",{class:"pill",onclick:quizzesView},"Quizzes"))}
+    if(ME&&ME.role==="teacher"){nav.push(h("button",{class:"pill",onclick:dash},"Dashboard"));nav.push(h("button",{class:"pill",onclick:quizzesView},"Quizzes"));nav.push(h("button",{class:"pill",onclick:annEdit},"Notice"))}
   if(instEv)nav.push(h("button",{class:"pill",onclick:()=>{instEv.prompt();instEv=null}},"Install app"));
   const ios=/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone;
   return h("header",{class:"hero"},h("div",{class:"hl"},h("img",{src:"logo.png",width:"84",height:"84",alt:"Dchosen Exam Practice logo"}),h("div",{},h("h1",{},"Dchosen Exam Practice"),h("p",{class:"sub"},"Practice CBT for WAEC, NECO and JAMB"))),
