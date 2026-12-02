@@ -423,6 +423,39 @@ async function bankView(draft){
 const BF={cls:"SS1",std:"Any",topic:""};
 const SB=(window.CFG&&CFG.SUPA_URL&&window.supabase)?supabase.createClient(CFG.SUPA_URL,CFG.SUPA_KEY):null;
 let ME=null,instEv=null,DF="All",REC=false;
+  /* ===== Home-screen notice ===== */
+let ANN="";
+async function loadAnn(){
+  try{ANN=localStorage.getItem("eh_ann")||""}catch(e){}
+  if(!SB||!navigator.onLine)return;
+  try{const {data,error}=await SB.from("announcement").select("body").eq("id",1).maybeSingle();
+    if(!error){ANN=(data&&data.body)||"";try{localStorage.setItem("eh_ann",ANN)}catch(e){}}}catch(e){}
+}
+async function showAnn(){
+  const first=app.firstChild;
+  await loadAnn();
+  if(!ANN||app.firstChild!==first)return;
+  const box=h("div",{style:"margin:12px 0;padding:14px 16px;border-radius:12px;background:#fff7d6;color:#3d2f00;border:1px solid #e6c84a;font-size:15px;line-height:1.5;white-space:pre-wrap"},h("b",{},"📢 Notice: "),ANN);
+  const hd=app.querySelector("header");
+  if(hd&&hd.nextSibling)app.insertBefore(box,hd.nextSibling);else app.insertBefore(box,app.firstChild);
+}
+const _setup=setup;
+setup=function(){_setup.apply(this,arguments);showAnn()};
+async function annEdit(){
+  await loadAnn();
+  const ta=h("textarea",{rows:"6",maxlength:"600",style:"width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)",placeholder:"e.g. SS2 Biology quiz on Respiratory System holds on Friday. Code: ABC123"});
+  ta.value=ANN;
+  const msg=h("p",{class:"mut"},"");
+  const save=async txt=>{
+    msg.textContent="Saving…";
+    const {error}=await SB.from("announcement").upsert({id:1,body:txt,updated_at:new Date().toISOString()});
+    if(error){msg.textContent="Could not save. Make sure the notice SQL was run in Supabase and you are logged in as the teacher.";return}
+    ANN=txt;try{localStorage.setItem("eh_ann",txt)}catch(e){}
+    msg.textContent=txt?"Saved. Students will see it on their home screen.":"Notice removed."
+  };
+  view(h("button",{class:"lnk",onclick:setup},"← Back to practice"),h("h1",{},"Home screen notice"),h("p",{class:"mut"},"Students see this on their home screen when they open the app. Maximum 600 characters."),ta,h("div",{class:"row",style:"margin-top:10px"},h("button",{class:"go",onclick:()=>save(ta.value.trim())},"Save notice"),h("button",{class:"pill",onclick:()=>{ta.value="";save("")}},"Remove notice")),msg);
+}
+/* ===== end notice ===== */
 if(SB)SB.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY"){REC=true;if(window.__sp)newPwView()}});
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e});
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
